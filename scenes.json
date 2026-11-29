@@ -1,0 +1,463 @@
+{
+ "video": {
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "audio": "geography-audio-02-2026-11-29.mp3",
+  "audio_duration_s": 606.98,
+  "end_card_s": 12,
+  "palette": {
+   "navy": "#0b1f3a",
+   "yellow": "#ffc928",
+   "white": "#ffffff"
+  },
+  "fonts": [
+   "Noto Sans Devanagari 400/700 (assets/fonts)"
+  ]
+ },
+ "speakers": {
+  "0": {
+   "name": "Rihan",
+   "note": "lower pitch cluster (estimated from voice pitch, approximate)"
+  },
+  "1": {
+   "name": "Zoya",
+   "note": "higher pitch cluster (estimated, approximate)"
+  }
+ },
+ "scenes": [
+  {
+   "id": "hook",
+   "start": 0.0,
+   "end": 36.0,
+   "kind": "hook",
+   "title": "रेगिस्तान: सूखी दुनिया का असली राज़",
+   "clip": {
+    "nasa_id": "GSFC_20100909_Desert_m10641_RATS",
+    "in_s": 0
+   },
+   "map": {
+    "type": "globe",
+    "lon": 15,
+    "lat": -23,
+    "scale": 1.6
+   },
+   "motion": [
+    "dune_waves",
+    "sand_drift"
+   ],
+   "transition_out": "wipe_left"
+  },
+  {
+   "id": "main_title",
+   "start": 36.0,
+   "end": 40.0,
+   "kind": "title_card",
+   "number": null,
+   "title": "रेगिस्तान की दुनिया",
+   "clip": {
+    "nasa_id": "JPL-20220622-MARSRf-0001-Mars_Report",
+    "in_s": 20
+   },
+   "motion": [
+    "title_wipe",
+    "sand_drift"
+   ],
+   "transition_out": "circle_iris"
+  },
+  {
+   "id": "t1_atacama",
+   "start": 40.0,
+   "end": 73.6,
+   "kind": "numbered_topic",
+   "number": 1,
+   "title": "अटाकामा: बारिश का इंतज़ार",
+   "clip": {
+    "nasa_id": "GSFC_20160516_GPM_m12126_PrecipFromSpace4K",
+    "in_s": 30
+   },
+   "map": {
+    "type": "zoom",
+    "lon": -69,
+    "lat": -23,
+    "scale": 6
+   },
+   "counters": [
+    {
+     "at": 46,
+     "value": 100000,
+     "label": "वर्ग किमी (लगभग)",
+     "format": "lakh"
+    },
+    {
+     "at": 62,
+     "value": 15,
+     "label": "मिमी सालाना बारिश (औसत)",
+     "format": "int"
+    }
+   ],
+   "transition_out": "slide_up"
+  },
+  {
+   "id": "t2_antarctica",
+   "start": 73.6,
+   "end": 146.5,
+   "kind": "numbered_topic",
+   "number": 2,
+   "title": "अंटार्कटिका: सबसे बड़ा ठंडा रेगिस्तान",
+   "clip": {
+    "nasa_id": "GSFC_20180926_ICESat2_m12977_Antarctica",
+    "in_s": 20
+   },
+   "map": {
+    "type": "globe",
+    "lon": 0,
+    "lat": -82,
+    "scale": 2.2
+   },
+   "counters": [
+    {
+     "at": 80,
+     "value": 14,
+     "label": "करोड़ वर्ग किमी (लगभग)",
+     "format": "int",
+     "decimals": 0
+    },
+    {
+     "at": 110,
+     "value": -89,
+     "label": "डिग्री सेल्सियस (वोस्तोक, 1983)",
+     "format": "int"
+    }
+   ],
+   "transition_out": "diagonal_wipe"
+  },
+  {
+   "id": "t3_dunes",
+   "start": 146.5,
+   "end": 204.6,
+   "kind": "numbered_topic",
+   "number": 3,
+   "title": "रेत के टीले और उनकी किस्में",
+   "clip": {
+    "nasa_id": "JPL-20220622-MARSRf-0001-Mars_Report",
+    "in_s": 30
+   },
+   "motion": [
+    "dune_waves",
+    "sand_drift",
+    "dune_types"
+   ],
+   "map": {
+    "type": "zoom",
+    "lon": 134,
+    "lat": -25,
+    "scale": 3,
+    "label": "ऑस्ट्रेलिया"
+   },
+   "transition_out": "wipe_right",
+   "dune_types": [
+    {
+     "at": 152,
+     "text": "बरखान: अर्धचंद्र टीला"
+    },
+    {
+     "at": 166,
+     "text": "सीफ़: तलवार जैसा टीला"
+    },
+    {
+     "at": 180,
+     "text": "स्टार डून: तारे जैसा"
+    }
+   ],
+   "gap_note": "146.5-176.7 s has no speech in the transcript; motion graphics fill it"
+  },
+  {
+   "id": "t4_oasis",
+   "start": 204.6,
+   "end": 257.9,
+   "kind": "numbered_topic",
+   "number": 4,
+   "title": "नखलिस्तान: सिवा ओएसिस",
+   "clip": {
+    "nasa_id": "GSFC_20130523_Wadi_m11290_Saudi_Arabia",
+    "in_s": 0
+   },
+   "map": {
+    "type": "zoom",
+    "lon": 25.5,
+    "lat": 29.2,
+    "scale": 6,
+    "label": "सिवा, मिस्र"
+   },
+   "counters": [
+    {
+     "at": 225,
+     "value": 200,
+     "label": "झरने (लगभग)",
+     "format": "int"
+    }
+   ],
+   "transition_out": "iris"
+  },
+  {
+   "id": "t5_camel",
+   "start": 257.9,
+   "end": 281.5,
+   "kind": "numbered_topic",
+   "number": 5,
+   "title": "ऊंट का कूबड़: पानी या चर्बी?",
+   "clip": {
+    "nasa_id": "GSFC_20100909_Desert_m10641_RATS",
+    "in_s": 100
+   },
+   "motion": [
+    "fat_store_bar",
+    "sand_drift"
+   ],
+   "transition_out": "wipe_left",
+   "fat_bar": {
+    "label_water": "पानी",
+    "label_fat": "चर्बी",
+    "at": 262
+   }
+  },
+  {
+   "id": "t6_day_night",
+   "start": 281.5,
+   "end": 337.0,
+   "kind": "numbered_topic",
+   "number": 6,
+   "title": "दिन गर्म, रात ठंडी",
+   "clip": {
+    "nasa_id": "GSFC_20160120_Temp_m12133_Graph",
+    "in_s": 0
+   },
+   "motion": [
+    "thermo_bar"
+   ],
+   "counters": [
+    {
+     "at": 300,
+     "value": 38,
+     "label": "डिग्री सेल्सियस (औसत, कई रेगिस्तान)",
+     "format": "int",
+     "note": "check before final"
+    }
+   ],
+   "transition_out": "slide_up"
+  },
+  {
+   "id": "t7_sandstorm",
+   "start": 337.0,
+   "end": 397.3,
+   "kind": "numbered_topic",
+   "number": 7,
+   "title": "रेत का तूफ़ान और धूल",
+   "clip": {
+    "nasa_id": "GSFC_20150224_CALIPSO_m11775_Saharan_Amazon",
+    "in_s": 10
+   },
+   "map": {
+    "type": "arc",
+    "from": [
+     15,
+     22
+    ],
+    "to": [
+     -60,
+     -3
+    ],
+    "label": "सहारा से अमेज़न"
+   },
+   "transition_out": "circle_iris"
+  },
+  {
+   "id": "t8_causes",
+   "start": 397.3,
+   "end": 448.4,
+   "kind": "numbered_topic",
+   "number": 8,
+   "title": "रेगिस्तान कैसे बनते हैं: 4 कारण",
+   "clip": {
+    "nasa_id": "GSFC_20160516_GPM_m12126_PrecipFromSpace4K",
+    "in_s": 60
+   },
+   "motion": [
+    "cause_cards"
+   ],
+   "transition_out": "wipe_left",
+   "causes": [
+    {
+     "at": 400,
+     "text": "30° उत्तर और दक्षिण पर गर्म हवा नीचे उतरती है"
+    },
+    {
+     "at": 413,
+     "text": "पहाड़ों की रेन शैडो: दूसरी तरफ बारिश नहीं"
+    },
+    {
+     "at": 426,
+     "text": "ठंडी समुद्री धारा: नमी कम"
+    },
+    {
+     "at": 439,
+     "text": "समुद्र से दूरी: बीच में सूखा"
+    }
+   ]
+  },
+  {
+   "id": "t9_dry_lands",
+   "start": 448.4,
+   "end": 483.0,
+   "kind": "numbered_topic",
+   "number": 9,
+   "title": "सूखी ज़मीन: संयुक्त राष्ट्र की चेतावनी",
+   "clip": {
+    "nasa_id": "GSFC_20150212_Drought_m11776_21st_Century_1",
+    "in_s": 20
+   },
+   "motion": [
+    "lower_third_quote"
+   ],
+   "note": "UN figure NOT shown until verified (see NOTES.md)",
+   "transition_out": "diagonal_wipe"
+  },
+  {
+   "id": "t10_hope",
+   "start": 483.0,
+   "end": 511.9,
+   "kind": "numbered_topic",
+   "number": 10,
+   "title": "उम्मीद: थार में हरियाली",
+   "clip": {
+    "nasa_id": "jscm001441_Top_20_Earth_Images_of_2020-4kMP4",
+    "in_s": 60
+   },
+   "map": {
+    "type": "zoom",
+    "lon": 72,
+    "lat": 27,
+    "scale": 4,
+    "label": "थार"
+   },
+   "motion": [
+    "plant_growth"
+   ],
+   "transition_out": "slide_up"
+  },
+  {
+   "id": "recap",
+   "start": 511.9,
+   "end": 547.2,
+   "kind": "recap",
+   "title": "खुलासा: मुख्य बातें",
+   "clip": {
+    "nasa_id": "jscm001441_Top_20_Earth_Images_of_2020-4kMP4",
+    "in_s": 0
+   },
+   "motion": [
+    "recap_cards"
+   ],
+   "transition_out": "iris",
+   "items": [
+    {
+     "at": 512,
+     "text": "250 मिमी से कम बारिश = रेगिस्तान"
+    },
+    {
+     "at": 518.6,
+     "text": "सहारा: सबसे बड़ा गर्म रेगिस्तान"
+    },
+    {
+     "at": 526,
+     "text": "रुब अल खाली: सबसे बड़ा लगातार रेत का"
+    },
+    {
+     "at": 534.6,
+     "text": "गोबी: ठंडा रेगिस्तान"
+    },
+    {
+     "at": 538.5,
+     "text": "नामिब: कोहरे से जीवन"
+    },
+    {
+     "at": 540.8,
+     "text": "अटाकामा और अंटार्कटिका"
+    }
+   ]
+  },
+  {
+   "id": "quiz",
+   "start": 547.2,
+   "end": 603.7,
+   "kind": "quiz",
+   "title": "क्विज़: आप कितना जानते हैं?",
+   "clip": {
+    "nasa_id": "GSFC_20171113_Hurricanes_m12772_Aerosols",
+    "in_s": 0
+   },
+   "motion": [
+    "quiz_cards"
+   ],
+   "transition_out": "wipe_right",
+   "items": [
+    {
+     "q_at": 550.1,
+     "a_at": 553.5,
+     "q": "दुनिया का सबसे बड़ा रेगिस्तान कौन सा है?",
+     "a": "अंटार्कटिका (ठंडा रेगिस्तान)"
+    },
+    {
+     "q_at": 557.6,
+     "a_at": 562.0,
+     "q": "अरब के सबसे बड़े लगातार रेत के रेगिस्तान का नाम?",
+     "a": "रुब अल खाली"
+    },
+    {
+     "q_at": 563.9,
+     "a_at": 568.2,
+     "q": "ऊंट के कूबड़ में क्या होता है?",
+     "a": "चर्बी, पानी नहीं"
+    },
+    {
+     "q_at": 570.3,
+     "a_at": 576.0,
+     "q": "थार का सबसे अहम जानवर, जो गोडावण भी कहलाता है?",
+     "a": "ग्रेट इंडियन बस्टर्ड"
+    }
+   ]
+  },
+  {
+   "id": "outro",
+   "start": 603.7,
+   "end": 606.98,
+   "kind": "outro",
+   "title": "अगले एपिसोड का इंतज़ार कीजिए",
+   "clip": {
+    "nasa_id": "GSFC_20170419_EarthFleet_m12586_2017",
+    "in_s": 0
+   },
+   "motion": [
+    "subscribe_card"
+   ],
+   "transition_out": "wipe_left"
+  },
+  {
+   "id": "end_card",
+   "start": 606.98,
+   "end": 618.98,
+   "kind": "end_card",
+   "title": "[CHANNEL NAME]",
+   "clip": {
+    "nasa_id": "GSFC_20170419_EarthFleet_m12586_2017",
+    "in_s": 30
+   },
+   "motion": [
+    "subscribe_card",
+    "end_logo_placeholder"
+   ],
+   "transition_out": null
+  }
+ ]
+}
