@@ -34,7 +34,8 @@
    "title": "रेगिस्तान: सूखी दुनिया का असली राज़",
    "clip": {
     "nasa_id": "GSFC_20100909_Desert_m10641_RATS",
-    "in_s": 0
+    "in_s": 0,
+    "mask_credit": true
    },
    "map": {
     "type": "globe",
@@ -118,10 +119,9 @@
    "counters": [
     {
      "at": 80,
-     "value": 14,
-     "label": "करोड़ वर्ग किमी (लगभग)",
-     "format": "int",
-     "decimals": 0
+     "value": 14000000,
+     "label": "वर्ग किमी (लगभग)",
+     "format": "int"
     },
     {
      "at": 110,
@@ -236,16 +236,9 @@
    "motion": [
     "thermo_bar"
    ],
-   "counters": [
-    {
-     "at": 300,
-     "value": 38,
-     "label": "डिग्री सेल्सियस (औसत, कई रेगिस्तान)",
-     "format": "int",
-     "note": "check before final"
-    }
-   ],
-   "transition_out": "slide_up"
+   "counters": [],
+   "transition_out": "slide_up",
+   "note_unverified_counter": "38 C average was removed from the screen: no source checked yet (see NOTES.md). The audio still says it."
   },
   {
    "id": "t7_sandstorm",

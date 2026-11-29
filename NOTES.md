@@ -18,3 +18,12 @@
 ## Not done yet (to be reported at the end)
 - NASA clips for Namib, Atacama, Thar, Gobi, Kalahari, Siwa, Simpson and Rub al Khali were not found. New motion graphics are used instead.
 - Word-level caption timing is not in the transcript. Word timing will be an estimate inside each segment.
+
+## Checked on 2026-11-29 (web search, standard sources)
+- Vostok -89.2 C on 21 July 1983: WMO lists this as the lowest recorded temperature. Shown on screen as "-89" (rounded). Source: https://wmo.int/asu-map?map=Temp_020
+- Siwa about 200 springs: Britannica and Wikipedia say about 200; other outlets say 226 to 230. Shown as "about 200". Sources: https://www.britannica.com/place/Siwa-Oasis , https://egyptiangeographic.com/en/news/show/312
+- Atacama about 1 lakh sq km (core desert about 105,000 sq km; wider definitions up to 140,000) and about 15 mm average rainfall (Guinness gives 10 to 15 mm; some places under 1 mm). Shown as "about". Sources: https://en.wikipedia.org/wiki/Atacama_Desert , https://www.guinnessworldrecords.com/world-records/577412-driest-desert
+- Antarctica about 14 million sq km: Guinness and Britannica (ice sheet basis, 13.96 million); other sources 14.2 million. Shown as "about 1,40,00,000 sq km" (14 million; an earlier draft wrongly said 14 crore). Sources: https://www.guinnessworldrecords.com/world-records/largest-desert-cold- , https://britannica.com/topic/worlds-largest-deserts-2225895
+- Namib dunes over 300 m: Wikipedia says several dunes in the Sossusvlei area exceed 300 m; NASA Earth Observatory gives Big Daddy 325 m. Spoken in the audio only. Source: https://earthobservatory.nasa.gov/images/149130/namib-sand-sea
+- REMOVED from screen: "38 degrees average in many deserts" (no source checked). The audio still says it. Re-add only after a source with a definition of "average" is found.
+- Still not checked: the UN dry-land figure (not on screen), Thar two-thirds in India (not on screen), Kalahari half dry (not on screen), camel hump fat (well established, not on screen as a number).

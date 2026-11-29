@@ -178,6 +178,7 @@
       var svg = '';
       if (sc.motion && sc.motion.indexOf('dune_waves') >= 0) svg += duneWaves(t, 1);
       if (sc.motion && sc.motion.indexOf('sand_drift') >= 0) svg += sandDrift(t, 1, 70);
+      if (sc.clip) html += '<div style="position:absolute;left:0;top:640px;width:1920px;height:440px;background:linear-gradient(180deg,rgba(11,31,58,0),rgba(11,31,58,0.94) 30%)"></div>';
       if (sc.map) svg += '<g clip-path="url(#mc)">' + mapLayer(sc, S, t, 1190, 200, 620, 560) + '</g>';
       if (svg) html += '<svg width="1920" height="1080" viewBox="0 0 1920 1080"><defs><clipPath id="mc"><rect x="1190" y="200" width="620" height="560"/></clipPath></defs>' + svg + '</svg>';
       html += numberedCard(sc, t);
