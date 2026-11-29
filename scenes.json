@@ -1,456 +1,2539 @@
 {
- "video": {
-  "width": 1920,
-  "height": 1080,
-  "fps": 30,
-  "audio": "geography-audio-02-2026-11-29.mp3",
-  "audio_duration_s": 606.98,
-  "end_card_s": 12,
-  "palette": {
-   "navy": "#0b1f3a",
-   "yellow": "#ffc928",
-   "white": "#ffffff"
+  "video": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "audio": "geography-audio-02-2026-11-29.mp3",
+    "audio_duration_s": 606.98,
+    "end_card_s": 12,
+    "palette": {
+      "navy": "#0b1f3a",
+      "yellow": "#ffc928",
+      "white": "#ffffff"
+    },
+    "fonts": [
+      "Noto Sans Devanagari 400/700 (assets/fonts)"
+    ]
   },
-  "fonts": [
-   "Noto Sans Devanagari 400/700 (assets/fonts)"
+  "speakers": {
+    "0": {
+      "name": "Rihan",
+      "note": "lower pitch cluster (estimated from voice pitch, approximate)"
+    },
+    "1": {
+      "name": "Zoya",
+      "note": "higher pitch cluster (estimated, approximate)"
+    }
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "start": 0.0,
+      "end": 36.0,
+      "kind": "hook",
+      "title": "रेगिस्तान: सूखी दुनिया का असली राज़",
+      "clip": {
+        "nasa_id": "GSFC_20100909_Desert_m10641_RATS",
+        "in_s": 0,
+        "mask_credit": true
+      },
+      "map": {
+        "type": "globe",
+        "lon": 15,
+        "lat": -23,
+        "scale": 1.6
+      },
+      "motion": [
+        "dune_waves",
+        "sand_drift"
+      ],
+      "transition_out": "wipe_left"
+    },
+    {
+      "id": "main_title",
+      "start": 36.0,
+      "end": 40.0,
+      "kind": "title_card",
+      "number": null,
+      "title": "रेगिस्तान की दुनिया",
+      "clip": {
+        "nasa_id": "JPL-20220622-MARSRf-0001-Mars_Report",
+        "in_s": 20
+      },
+      "motion": [
+        "title_wipe",
+        "sand_drift"
+      ],
+      "transition_out": "circle_iris"
+    },
+    {
+      "id": "t1_atacama",
+      "start": 40.0,
+      "end": 73.6,
+      "kind": "numbered_topic",
+      "number": 1,
+      "title": "अटाकामा: बारिश का इंतज़ार",
+      "clip": {
+        "nasa_id": "GSFC_20160516_GPM_m12126_PrecipFromSpace4K",
+        "in_s": 30
+      },
+      "map": {
+        "type": "zoom",
+        "lon": -69,
+        "lat": -23,
+        "scale": 6
+      },
+      "counters": [
+        {
+          "at": 46,
+          "value": 100000,
+          "label": "वर्ग किमी (लगभग)",
+          "format": "lakh"
+        },
+        {
+          "at": 62,
+          "value": 15,
+          "label": "मिमी सालाना बारिश (औसत)",
+          "format": "int"
+        }
+      ],
+      "transition_out": "slide_up"
+    },
+    {
+      "id": "t2_antarctica",
+      "start": 73.6,
+      "end": 146.5,
+      "kind": "numbered_topic",
+      "number": 2,
+      "title": "अंटार्कटिका: सबसे बड़ा ठंडा रेगिस्तान",
+      "clip": {
+        "nasa_id": "GSFC_20180926_ICESat2_m12977_Antarctica",
+        "in_s": 20
+      },
+      "map": {
+        "type": "globe",
+        "lon": 0,
+        "lat": -82,
+        "scale": 2.2
+      },
+      "counters": [
+        {
+          "at": 80,
+          "value": 14000000,
+          "label": "वर्ग किमी (लगभग)",
+          "format": "int"
+        },
+        {
+          "at": 110,
+          "value": -89,
+          "label": "डिग्री सेल्सियस (वोस्तोक, 1983)",
+          "format": "int"
+        }
+      ],
+      "transition_out": "diagonal_wipe"
+    },
+    {
+      "id": "t3_dunes",
+      "start": 146.5,
+      "end": 204.6,
+      "kind": "numbered_topic",
+      "number": 3,
+      "title": "रेत के टीले और उनकी किस्में",
+      "clip": {
+        "nasa_id": "JPL-20220622-MARSRf-0001-Mars_Report",
+        "in_s": 30
+      },
+      "motion": [
+        "dune_waves",
+        "sand_drift",
+        "dune_types"
+      ],
+      "map": {
+        "type": "zoom",
+        "lon": 134,
+        "lat": -25,
+        "scale": 3,
+        "label": "ऑस्ट्रेलिया"
+      },
+      "transition_out": "wipe_right",
+      "dune_types": [
+        {
+          "at": 152,
+          "text": "बरखान: अर्धचंद्र टीला"
+        },
+        {
+          "at": 166,
+          "text": "सीफ़: तलवार जैसा टीला"
+        },
+        {
+          "at": 180,
+          "text": "स्टार डून: तारे जैसा"
+        }
+      ],
+      "gap_note": "146.5-176.7 s has no speech in the transcript; motion graphics fill it"
+    },
+    {
+      "id": "t4_oasis",
+      "start": 204.6,
+      "end": 257.9,
+      "kind": "numbered_topic",
+      "number": 4,
+      "title": "नखलिस्तान: सिवा ओएसिस",
+      "clip": {
+        "nasa_id": "GSFC_20130523_Wadi_m11290_Saudi_Arabia",
+        "in_s": 0
+      },
+      "map": {
+        "type": "zoom",
+        "lon": 25.5,
+        "lat": 29.2,
+        "scale": 6,
+        "label": "सिवा, मिस्र"
+      },
+      "counters": [
+        {
+          "at": 225,
+          "value": 200,
+          "label": "झरने (लगभग)",
+          "format": "int"
+        }
+      ],
+      "transition_out": "iris"
+    },
+    {
+      "id": "t5_camel",
+      "start": 257.9,
+      "end": 281.5,
+      "kind": "numbered_topic",
+      "number": 5,
+      "title": "ऊंट का कूबड़: पानी या चर्बी?",
+      "clip": {
+        "nasa_id": "GSFC_20100909_Desert_m10641_RATS",
+        "in_s": 100
+      },
+      "motion": [
+        "fat_store_bar",
+        "sand_drift"
+      ],
+      "transition_out": "wipe_left",
+      "fat_bar": {
+        "label_water": "पानी",
+        "label_fat": "चर्बी",
+        "at": 262
+      }
+    },
+    {
+      "id": "t6_day_night",
+      "start": 281.5,
+      "end": 337.0,
+      "kind": "numbered_topic",
+      "number": 6,
+      "title": "दिन गर्म, रात ठंडी",
+      "clip": {
+        "nasa_id": "GSFC_20160120_Temp_m12133_Graph",
+        "in_s": 0
+      },
+      "motion": [
+        "thermo_bar"
+      ],
+      "counters": [],
+      "transition_out": "slide_up",
+      "note_unverified_counter": "38 C average was removed from the screen: no source checked yet (see NOTES.md). The audio still says it."
+    },
+    {
+      "id": "t7_sandstorm",
+      "start": 337.0,
+      "end": 397.3,
+      "kind": "numbered_topic",
+      "number": 7,
+      "title": "रेत का तूफ़ान और धूल",
+      "clip": {
+        "nasa_id": "GSFC_20150224_CALIPSO_m11775_Saharan_Amazon",
+        "in_s": 10
+      },
+      "map": {
+        "type": "arc",
+        "from": [
+          15,
+          22
+        ],
+        "to": [
+          -60,
+          -3
+        ],
+        "label": "सहारा से अमेज़न"
+      },
+      "transition_out": "circle_iris"
+    },
+    {
+      "id": "t8_causes",
+      "start": 397.3,
+      "end": 448.4,
+      "kind": "numbered_topic",
+      "number": 8,
+      "title": "रेगिस्तान कैसे बनते हैं: 4 कारण",
+      "clip": {
+        "nasa_id": "GSFC_20160516_GPM_m12126_PrecipFromSpace4K",
+        "in_s": 60
+      },
+      "motion": [
+        "cause_cards"
+      ],
+      "transition_out": "wipe_left",
+      "causes": [
+        {
+          "at": 400,
+          "text": "30° उत्तर और दक्षिण पर गर्म हवा नीचे उतरती है"
+        },
+        {
+          "at": 413,
+          "text": "पहाड़ों की रेन शैडो: दूसरी तरफ बारिश नहीं"
+        },
+        {
+          "at": 426,
+          "text": "ठंडी समुद्री धारा: नमी कम"
+        },
+        {
+          "at": 439,
+          "text": "समुद्र से दूरी: बीच में सूखा"
+        }
+      ]
+    },
+    {
+      "id": "t9_dry_lands",
+      "start": 448.4,
+      "end": 483.0,
+      "kind": "numbered_topic",
+      "number": 9,
+      "title": "सूखी ज़मीन: संयुक्त राष्ट्र की चेतावनी",
+      "clip": {
+        "nasa_id": "GSFC_20150212_Drought_m11776_21st_Century_1",
+        "in_s": 20
+      },
+      "motion": [
+        "lower_third_quote"
+      ],
+      "note": "UN figure NOT shown until verified (see NOTES.md)",
+      "transition_out": "diagonal_wipe"
+    },
+    {
+      "id": "t10_hope",
+      "start": 483.0,
+      "end": 511.9,
+      "kind": "numbered_topic",
+      "number": 10,
+      "title": "उम्मीद: थार में हरियाली",
+      "clip": {
+        "nasa_id": "jscm001441_Top_20_Earth_Images_of_2020-4kMP4",
+        "in_s": 60
+      },
+      "map": {
+        "type": "zoom",
+        "lon": 72,
+        "lat": 27,
+        "scale": 4,
+        "label": "थार"
+      },
+      "motion": [
+        "plant_growth"
+      ],
+      "transition_out": "slide_up"
+    },
+    {
+      "id": "recap",
+      "start": 511.9,
+      "end": 547.2,
+      "kind": "recap",
+      "title": "खुलासा: मुख्य बातें",
+      "clip": {
+        "nasa_id": "jscm001441_Top_20_Earth_Images_of_2020-4kMP4",
+        "in_s": 0
+      },
+      "motion": [
+        "recap_cards"
+      ],
+      "transition_out": "iris",
+      "items": [
+        {
+          "at": 512,
+          "text": "250 मिमी से कम बारिश = रेगिस्तान"
+        },
+        {
+          "at": 518.6,
+          "text": "सहारा: सबसे बड़ा गर्म रेगिस्तान"
+        },
+        {
+          "at": 526,
+          "text": "रुब अल खाली: सबसे बड़ा लगातार रेत का"
+        },
+        {
+          "at": 534.6,
+          "text": "गोबी: ठंडा रेगिस्तान"
+        },
+        {
+          "at": 538.5,
+          "text": "नामिब: कोहरे से जीवन"
+        },
+        {
+          "at": 540.8,
+          "text": "अटाकामा और अंटार्कटिका"
+        }
+      ]
+    },
+    {
+      "id": "quiz",
+      "start": 547.2,
+      "end": 603.7,
+      "kind": "quiz",
+      "title": "क्विज़: आप कितना जानते हैं?",
+      "clip": {
+        "nasa_id": "GSFC_20171113_Hurricanes_m12772_Aerosols",
+        "in_s": 0
+      },
+      "motion": [
+        "quiz_cards"
+      ],
+      "transition_out": "wipe_right",
+      "items": [
+        {
+          "q_at": 550.1,
+          "a_at": 553.5,
+          "q": "दुनिया का सबसे बड़ा रेगिस्तान कौन सा है?",
+          "a": "अंटार्कटिका (ठंडा रेगिस्तान)"
+        },
+        {
+          "q_at": 557.6,
+          "a_at": 562.0,
+          "q": "अरब के सबसे बड़े लगातार रेत के रेगिस्तान का नाम?",
+          "a": "रुब अल खाली"
+        },
+        {
+          "q_at": 563.9,
+          "a_at": 568.2,
+          "q": "ऊंट के कूबड़ में क्या होता है?",
+          "a": "चर्बी, पानी नहीं"
+        },
+        {
+          "q_at": 570.3,
+          "a_at": 576.0,
+          "q": "थार का सबसे अहम जानवर, जो गोडावण भी कहलाता है?",
+          "a": "ग्रेट इंडियन बस्टर्ड"
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "start": 603.7,
+      "end": 606.98,
+      "kind": "outro",
+      "title": "अगले एपिसोड का इंतज़ार कीजिए",
+      "clip": {
+        "nasa_id": "GSFC_20170419_EarthFleet_m12586_2017",
+        "in_s": 0
+      },
+      "motion": [
+        "subscribe_card"
+      ],
+      "transition_out": "wipe_left"
+    },
+    {
+      "id": "end_card",
+      "start": 606.98,
+      "end": 618.98,
+      "kind": "end_card",
+      "title": "[CHANNEL NAME]",
+      "clip": {
+        "nasa_id": "GSFC_20170419_EarthFleet_m12586_2017",
+        "in_s": 30
+      },
+      "motion": [
+        "subscribe_card",
+        "end_logo_placeholder"
+      ],
+      "transition_out": null
+    }
+  ],
+  "line_visuals": [
+    {
+      "n": 0,
+      "start": 0.0,
+      "end": 7.7,
+      "frames": 231,
+      "topic": "map",
+      "segments": [
+        0
+      ],
+      "text": "नामिब के टिबे भी कमाल के हैं. कुछ टिबे 300 मीटर से भी उंचे हैं और सुनहरी और लाल रंग में चमकते हैं.",
+      "src": "nasa",
+      "file": "red-sea-orbit.webm",
+      "in_s": 0.0
+    },
+    {
+      "n": 1,
+      "start": 7.7,
+      "end": 13.0,
+      "frames": 159,
+      "topic": "desert",
+      "segments": [
+        1
+      ],
+      "text": "अब एक ऐसा रेगिस्तान जो दुनिया के सबसे सूखे रेगिस्तानों में से एक है",
+      "src": "mg",
+      "template": "dunes",
+      "palette": 3,
+      "seed": 1007
+    },
+    {
+      "n": 2,
+      "start": 13.0,
+      "end": 16.4,
+      "frames": 102,
+      "topic": "rain",
+      "segments": [
+        2
+      ],
+      "text": "और जहां कुछ जगों पर कभी बारिश रिकॉर्ड ही नहीं हुई",
+      "src": "nasa",
+      "file": "GSFC_20160516_GPM_m12126_PrecipFromSpace4K.mp4",
+      "in_s": 10.0
+    },
+    {
+      "n": 3,
+      "start": 16.4,
+      "end": 23.5,
+      "frames": 213,
+      "topic": "map",
+      "segments": [
+        3,
+        4
+      ],
+      "text": "ये है अटाकामा अटाकामा चिली में आंडीस परवत और पिसिफिक समुदर के बीच फैला हुआ है",
+      "src": "mg",
+      "template": "globe",
+      "palette": 1,
+      "seed": 1021
+    },
+    {
+      "n": 4,
+      "start": 23.5,
+      "end": 27.0,
+      "frames": 105,
+      "topic": "none",
+      "segments": [
+        5
+      ],
+      "text": "यह लगभग एक लांख स्क्वेर किलोमेटर के आसपास है",
+      "src": "mg",
+      "template": "globe",
+      "palette": 4,
+      "seed": 1028
+    },
+    {
+      "n": 5,
+      "start": 27.0,
+      "end": 31.2,
+      "frames": 126,
+      "topic": "rain",
+      "segments": [
+        6
+      ],
+      "text": "यहां की औसत सालाना बारिश लगभग पंदरा मिलीमीटर है",
+      "src": "mg",
+      "template": "rain",
+      "palette": 7,
+      "seed": 1035
+    },
+    {
+      "n": 6,
+      "start": 31.2,
+      "end": 34.3,
+      "frames": 93,
+      "topic": "rain",
+      "segments": [
+        7
+      ],
+      "text": "और कुछ जगओं पर यह एक मिलीमीटर से भी कम है",
+      "src": "mg",
+      "template": "waves",
+      "palette": 2,
+      "seed": 1042
+    },
+    {
+      "n": 7,
+      "start": 34.3,
+      "end": 38.9,
+      "frames": 138,
+      "topic": "rain",
+      "segments": [
+        8
+      ],
+      "text": "कुछ मौसम स्टेशन्स पर तो लोग कहते हैं कि कभी बारिश रिकॉर्ड ही नहीं हुई",
+      "src": "mg",
+      "template": "ripples",
+      "palette": 5,
+      "seed": 1049
+    },
+    {
+      "n": 8,
+      "start": 38.9,
+      "end": 45.3,
+      "frames": 192,
+      "topic": "map",
+      "segments": [
+        9
+      ],
+      "text": "इसका मतलब है कि अटाकामा दुनिया के सबसे सूखे, गरम और गैर पोला रेगिस्तानों में से एक है",
+      "src": "nasa",
+      "file": "peninsula-orbit.webm",
+      "in_s": 10.0
+    },
+    {
+      "n": 9,
+      "start": 45.3,
+      "end": 52.6,
+      "frames": 219,
+      "topic": "mars",
+      "segments": [
+        10
+      ],
+      "text": "और यहां की जमीन पर इतनी सूखी मिट्टी है कि नासा ने भी यहां मार्ज जैसे ही माहौल में अपने कई इंस्ट्रुमेंस टेस्ट किये",
+      "src": "mg",
+      "template": "rings",
+      "palette": 3,
+      "seed": 1063
+    },
+    {
+      "n": 10,
+      "start": 52.6,
+      "end": 55.7,
+      "frames": 93,
+      "topic": "map",
+      "segments": [
+        11
+      ],
+      "text": "अटाकामा के सूखे होने की वज़े एक नहीं है",
+      "src": "nasa",
+      "file": "night-orbit.webm",
+      "in_s": 0.0
+    },
+    {
+      "n": 11,
+      "start": 55.7,
+      "end": 58.8,
+      "frames": 93,
+      "topic": "dust",
+      "segments": [
+        12
+      ],
+      "text": "यहां के उपर के हवा के दबाव के वज़े से",
+      "src": "mg",
+      "template": "dust",
+      "palette": 1,
+      "seed": 1077
+    },
+    {
+      "n": 12,
+      "start": 58.8,
+      "end": 61.6,
+      "frames": 84,
+      "topic": "dust",
+      "segments": [
+        13
+      ],
+      "text": "हवा नीचे उतरती है और बादल नहीं बनने देती",
+      "src": "nasa",
+      "file": "GSFC_20150224_CALIPSO_m11775_Dust_Transport.mp4",
+      "in_s": 0.0
+    },
+    {
+      "n": 13,
+      "start": 61.6,
+      "end": 64.4,
+      "frames": 84,
+      "topic": "map",
+      "segments": [
+        14
+      ],
+      "text": "पीछे एंडीस परवद पारिश को रोकता है",
+      "src": "mg",
+      "template": "rings",
+      "palette": 7,
+      "seed": 1091
+    },
+    {
+      "n": 14,
+      "start": 64.4,
+      "end": 67.9,
+      "frames": 105,
+      "topic": "sea",
+      "segments": [
+        15
+      ],
+      "text": "और सामने समुंदर में थंडी धारा चलती है",
+      "src": "nasa",
+      "file": "GSFC_20171113_Hurricanes_m12772_Aerosols.mp4",
+      "in_s": 10.0
+    },
+    {
+      "n": 15,
+      "start": 67.9,
+      "end": 70.4,
+      "frames": 75,
+      "topic": "dust",
+      "segments": [
+        16
+      ],
+      "text": "जो हवा को और सूखा कर देती है",
+      "src": "mg",
+      "template": "streams",
+      "palette": 5,
+      "seed": 1105
+    },
+    {
+      "n": 16,
+      "start": 70.4,
+      "end": 73.6,
+      "frames": 96,
+      "topic": "map",
+      "segments": [
+        17
+      ],
+      "text": "यानि तीनों वजहें मिलकर अठाकामा को बनाती है",
+      "src": "mg",
+      "template": "streams",
+      "palette": 0,
+      "seed": 1112
+    },
+    {
+      "n": 17,
+      "start": 73.6,
+      "end": 77.3,
+      "frames": 111,
+      "topic": "desert",
+      "segments": [
+        18
+      ],
+      "text": "अब चलते हैं दुनिया के सबसे बड़े रेगिस्तान पर",
+      "src": "nasa",
+      "file": "GSFC_20100909_Desert_m10641_RATS.mp4",
+      "in_s": 10.0
+    },
+    {
+      "n": 18,
+      "start": 77.3,
+      "end": 81.2,
+      "frames": 117,
+      "topic": "ice",
+      "segments": [
+        19,
+        20
+      ],
+      "text": "एंटार्टिका हाँ, एंटार्टिका एक रेगिस्तान है",
+      "src": "mg",
+      "template": "snow",
+      "palette": 6,
+      "seed": 1126
+    },
+    {
+      "n": 19,
+      "start": 81.2,
+      "end": 84.3,
+      "frames": 93,
+      "topic": "none",
+      "segments": [
+        21
+      ],
+      "text": "इसका माना है कि ये उस जगा को कहते हैं",
+      "src": "mg",
+      "template": "dunes",
+      "palette": 1,
+      "seed": 1133
+    },
+    {
+      "n": 20,
+      "start": 84.3,
+      "end": 89.067,
+      "frames": 143,
+      "topic": "ice",
+      "segments": [
+        22
+      ],
+      "text": "बारेश या बर्फ वहुत कम हो. अंटार्टिका का रखबा लगभग 14 मिलियन स्क्वे किलोमेटर यानी लगभग 1 करोड 40 लाग स्क्वे किलोमेटर है और ये दुनिया का सबसे बड़ा कोल्ड डेजर्ट है",
+      "src": "nasa",
+      "file": "GSFC_20180926_ICESat2_m12977_Antarctica.mp4",
+      "in_s": 10.0
+    },
+    {
+      "n": 21,
+      "start": 89.067,
+      "end": 93.833,
+      "frames": 143,
+      "topic": "ice",
+      "segments": [
+        22
+      ],
+      "text": "बारेश या बर्फ वहुत कम हो. अंटार्टिका का रखबा लगभग 14 मिलियन स्क्वे किलोमेटर यानी लगभग 1 करोड 40 लाग स्क्वे किलोमेटर है और ये दुनिया का सबसे बड़ा कोल्ड डेजर्ट है",
+      "src": "mg",
+      "template": "streams",
+      "palette": 7,
+      "seed": 1147
+    },
+    {
+      "n": 22,
+      "start": 93.833,
+      "end": 98.6,
+      "frames": 143,
+      "topic": "ice",
+      "segments": [
+        22
+      ],
+      "text": "बारेश या बर्फ वहुत कम हो. अंटार्टिका का रखबा लगभग 14 मिलियन स्क्वे किलोमेटर यानी लगभग 1 करोड 40 लाग स्क्वे किलोमेटर है और ये दुनिया का सबसे बड़ा कोल्ड डेजर्ट है",
+      "src": "nasa",
+      "file": "GSFC_20171214_ICESat2_m12809_Pre_Antarctic_Traverse.mp4",
+      "in_s": 10.0
+    },
+    {
+      "n": 23,
+      "start": 98.6,
+      "end": 105.0,
+      "frames": 192,
+      "topic": "ice",
+      "segments": [
+        23
+      ],
+      "text": "यहां का तापमान इतना नीचे जाता है कि दुनिया का सबसे ठंडा रिकॉर्ड यहीं का है",
+      "src": "mg",
+      "template": "globe",
+      "palette": 5,
+      "seed": 1161
+    },
+    {
+      "n": 24,
+      "start": 105.0,
+      "end": 111.8,
+      "frames": 204,
+      "topic": "ice",
+      "segments": [
+        24
+      ],
+      "text": "वास्ट्रॉक स्टेशन पर साल 1983 में माइनस 89 डिग्री सेलसियस रिकॉर्ड हुआ था",
+      "src": "nasa",
+      "file": "GSFC_20181213_Antarctic_m13117_Snowfall.mp4",
+      "in_s": 10.0
+    },
+    {
+      "n": 25,
+      "start": 111.8,
+      "end": 118.4,
+      "frames": 198,
+      "topic": "ice",
+      "segments": [
+        25
+      ],
+      "text": "और यहां की जमीन पर लगभग 70 फीसद मीठा पानी जमा हुआ है, यानी बर्फ की शकल में.",
+      "src": "mg",
+      "template": "snow",
+      "palette": 3,
+      "seed": 1175
+    },
+    {
+      "n": 26,
+      "start": 118.4,
+      "end": 123.5,
+      "frames": 153,
+      "topic": "ice",
+      "segments": [
+        26
+      ],
+      "text": "और यहां की जमीन पर लगभग 70 फीसद मीठा पानी जमा हुआ है, यानी बर्फ की शकल में. यह सोचने वाली बात है कि सबसे बड़ा रेगिस्तान असल में बर्फ से ढखा हुआ है. यह सोचने वाल",
+      "src": "nasa",
+      "file": "GSFC_20190528_ICESat2_m13206_Trav_Year2.mp4",
+      "in_s": 10.0
+    },
+    {
+      "n": 27,
+      "start": 123.5,
+      "end": 128.6,
+      "frames": 153,
+      "topic": "ice",
+      "segments": [
+        27
+      ],
+      "text": "और एंटार्टिका को दुनिया का सबसे हवा वाला और सबसे सूखा भी कहा जाता है",
+      "src": "mg",
+      "template": "streams",
+      "palette": 1,
+      "seed": 1189
+    },
+    {
+      "n": 28,
+      "start": 128.6,
+      "end": 131.1,
+      "frames": 75,
+      "topic": "ice",
+      "segments": [
+        28
+      ],
+      "text": "अंदर के एसो में बर्फ बहुत कम गिरती है",
+      "src": "mg",
+      "template": "globe",
+      "palette": 4,
+      "seed": 1196
+    },
+    {
+      "n": 29,
+      "start": 131.1,
+      "end": 134.9,
+      "frames": 114,
+      "topic": "rain",
+      "segments": [
+        29
+      ],
+      "text": "तो पानी नहीं बनता और वहाँ का सूखा होना भी अजीब है",
+      "src": "mg",
+      "template": "rain",
+      "palette": 7,
+      "seed": 1203
+    },
+    {
+      "n": 30,
+      "start": 134.9,
+      "end": 139.6,
+      "frames": 141,
+      "topic": "desert",
+      "segments": [
+        30,
+        31
+      ],
+      "text": "अब बहुत सारे रेगिस्तान देख लिये लेकिन एक पात अभी बाकी है",
+      "src": "nasa",
+      "file": "GSFC_20150224_CALIPSO_m11775_Saharan_Amazon.mp4",
+      "in_s": 10.0
+    },
+    {
+      "n": 31,
+      "start": 139.6,
+      "end": 143.0,
+      "frames": 102,
+      "topic": "map",
+      "segments": [
+        32
+      ],
+      "text": "रेगिस्तान सिर्फ एशिया और आफ्रिका में नहीं है",
+      "src": "mg",
+      "template": "globe",
+      "palette": 5,
+      "seed": 1217
+    },
+    {
+      "n": 32,
+      "start": 143.0,
+      "end": 146.5,
+      "frames": 105,
+      "topic": "desert",
+      "segments": [
+        33,
+        34
+      ],
+      "text": "औस्ट्रेलिया का भी अपना रेगिस्तान है और वो भी कमाल का है",
+      "src": "nasa",
+      "file": "GSFC_20130523_Wadi_m11290_Saudi_Arabia.mp4",
+      "in_s": 0.0
+    },
+    {
+      "n": 33,
+      "start": 146.5,
+      "end": 152.533,
+      "frames": 181,
+      "topic": "desert",
+      "segments": [
+        35
+      ],
+      "text": "और वो भी कमाल का है ड्यूनस की बात करें. टिब्बों की शकल हवा की दिशा और रेत की मात्रा पटिपेंट करती है.",
+      "src": "mg",
+      "template": "sun",
+      "palette": 3,
+      "seed": 1231
+    },
+    {
+      "n": 34,
+      "start": 152.533,
+      "end": 158.567,
+      "frames": 181,
+      "topic": "desert",
+      "segments": [
+        35
+      ],
+      "text": "और वो भी कमाल का है ड्यूनस की बात करें. टिब्बों की शकल हवा की दिशा और रेत की मात्रा पटिपेंट करती है.",
+      "src": "mg",
+      "template": "dust",
+      "palette": 6,
+      "seed": 1238
+    },
+    {
+      "n": 35,
+      "start": 158.567,
+      "end": 164.633,
+      "frames": 182,
+      "topic": "desert",
+      "segments": [
+        35
+      ],
+      "text": "और वो भी कमाल का है ड्यूनस की बात करें. टिब्बों की शकल हवा की दिशा और रेत की मात्रा पटिपेंट करती है.",
+      "src": "mg",
+      "template": "dunes",
+      "palette": 1,
+      "seed": 1245
+    },
+    {
+      "n": 36,
+      "start": 164.633,
+      "end": 170.667,
+      "frames": 181,
+      "topic": "desert",
+      "segments": [
+        35
+      ],
+      "text": "और वो भी कमाल का है ड्यूनस की बात करें. टिब्बों की शकल हवा की दिशा और रेत की मात्रा पटिपेंट करती है.",
+      "src": "mg",
+      "template": "sun",
+      "palette": 4,
+      "seed": 1252
+    },
+    {
+      "n": 37,
+      "start": 170.667,
+      "end": 176.7,
+      "frames": 181,
+      "topic": "desert",
+      "segments": [
+        35
+      ],
+      "text": "और वो भी कमाल का है ड्यूनस की बात करें. टिब्बों की शकल हवा की दिशा और रेत की मात्रा पटिपेंट करती है.",
+      "src": "mg",
+      "template": "dust",
+      "palette": 7,
+      "seed": 1259
+    },
+    {
+      "n": 38,
+      "start": 176.7,
+      "end": 181.7,
+      "frames": 150,
+      "topic": "desert",
+      "segments": [
+        36
+      ],
+      "text": "ड्यूनस की बात करें. टिब्बों की शकल हवा की दिशा और रेत की मात्रा पटिपेंट करती है.",
+      "src": "mg",
+      "template": "dunes",
+      "palette": 2,
+      "seed": 1266
+    },
+    {
+      "n": 39,
+      "start": 181.7,
+      "end": 188.0,
+      "frames": 189,
+      "topic": "desert",
+      "segments": [
+        37
+      ],
+      "text": "ड्यूनस की बात करें. टिब्बों की शकल हवा की दिशा और रेत की मात्रा पटिपेंट करती है. जहां हावा एक ही दिशा से चलती है और रेत कम है, वाहां चांत की शकल के बर्चन ड्यूनस",
+      "src": "mg",
+      "template": "sun",
+      "palette": 5,
+      "seed": 1273
+    },
+    {
+      "n": 40,
+      "start": 188.0,
+      "end": 193.4,
+      "frames": 162,
+      "topic": "desert",
+      "segments": [
+        38
+      ],
+      "text": "जहाँ हवा दो दिशा से चलती हैं वहाँ लंबी-लंबी सीधी टिबे बनती हैं",
+      "src": "mg",
+      "template": "dust",
+      "palette": 0,
+      "seed": 1280
+    },
+    {
+      "n": 41,
+      "start": 193.4,
+      "end": 196.6,
+      "frames": 96,
+      "topic": "desert",
+      "segments": [
+        39
+      ],
+      "text": "जिन्हें Arabic में सैफ कहते हैं यानि तलवार",
+      "src": "mg",
+      "template": "dunes",
+      "palette": 3,
+      "seed": 1287
+    },
+    {
+      "n": 42,
+      "start": 196.6,
+      "end": 201.4,
+      "frames": 144,
+      "topic": "desert",
+      "segments": [
+        40
+      ],
+      "text": "जिन्हें Arabic में सैफ कहते हैं यानि तलवार और जहाँ हवा कई दिशाओं से चलती है वहाँ स्टारडियून्स बनते हैं और जहाँ हवा कई दिशाओं से चलती है वहाँ स्टारडियून्स बनते ह",
+      "src": "mg",
+      "template": "sun",
+      "palette": 6,
+      "seed": 1294
+    },
+    {
+      "n": 43,
+      "start": 201.4,
+      "end": 204.6,
+      "frames": 96,
+      "topic": "none",
+      "segments": [
+        41
+      ],
+      "text": "जो तारे जैसे दिखते हैं और बहुत उचे होते हैं",
+      "src": "mg",
+      "template": "waves",
+      "palette": 1,
+      "seed": 1301
+    },
+    {
+      "n": 44,
+      "start": 204.6,
+      "end": 209.167,
+      "frames": 137,
+      "topic": "desert",
+      "segments": [
+        42
+      ],
+      "text": "ये टिबे कैसे चलते हैं? एक टीला हावा के साथ धीरे धीरे सरकता है. कुछ टिबे साल में कई मीटर तक खिसक जाते हैं. यानि रेगिस्तान कभी एक जगे नहीं रुकता. ये एक जिन्दा चीज",
+      "src": "mg",
+      "template": "dust",
+      "palette": 4,
+      "seed": 1308
+    },
+    {
+      "n": 45,
+      "start": 209.167,
+      "end": 213.733,
+      "frames": 137,
+      "topic": "desert",
+      "segments": [
+        42
+      ],
+      "text": "ये टिबे कैसे चलते हैं? एक टीला हावा के साथ धीरे धीरे सरकता है. कुछ टिबे साल में कई मीटर तक खिसक जाते हैं. यानि रेगिस्तान कभी एक जगे नहीं रुकता. ये एक जिन्दा चीज",
+      "src": "mg",
+      "template": "dunes",
+      "palette": 7,
+      "seed": 1315
+    },
+    {
+      "n": 46,
+      "start": 213.733,
+      "end": 218.3,
+      "frames": 137,
+      "topic": "desert",
+      "segments": [
+        42
+      ],
+      "text": "ये टिबे कैसे चलते हैं? एक टीला हावा के साथ धीरे धीरे सरकता है. कुछ टिबे साल में कई मीटर तक खिसक जाते हैं. यानि रेगिस्तान कभी एक जगे नहीं रुकता. ये एक जिन्दा चीज",
+      "src": "mg",
+      "template": "sun",
+      "palette": 2,
+      "seed": 1322
+    },
+    {
+      "n": 47,
+      "start": 218.3,
+      "end": 221.9,
+      "frames": 108,
+      "topic": "quiz",
+      "segments": [
+        43
+      ],
+      "text": "अब सवाल यह है कि रेगिस्तान में इंसान कैसे रहता है",
+      "src": "nasa",
+      "file": "GSFC_20170419_EarthFleet_m12586_2017.mp4",
+      "in_s": 10.0
+    },
+    {
+      "n": 48,
+      "start": 221.9,
+      "end": 225.6,
+      "frames": 111,
+      "topic": "quiz",
+      "segments": [
+        44,
+        45
+      ],
+      "text": "इसका जवाब है ओएसिस ओएसिस वो हरी भरी जगे है",
+      "src": "mg",
+      "template": "rings",
+      "palette": 0,
+      "seed": 1336
+    },
+    {
+      "n": 49,
+      "start": 225.6,
+      "end": 230.3,
+      "frames": 141,
+      "topic": "rain",
+      "segments": [
+        46,
+        47
+      ],
+      "text": "जहां जमीन के नीचे से पानी आता है या तो एक्विफर से या किसी चश्मे से",
+      "src": "mg",
+      "template": "waves",
+      "palette": 3,
+      "seed": 1343
+    },
+    {
+      "n": 50,
+      "start": 230.3,
+      "end": 233.4,
+      "frames": 93,
+      "topic": "plant",
+      "segments": [
+        48
+      ],
+      "text": "वहां खजूर के पेड़ सबसे एहम होते हैं",
+      "src": "mg",
+      "template": "plants",
+      "palette": 6,
+      "seed": 1350
+    },
+    {
+      "n": 51,
+      "start": 233.4,
+      "end": 238.4,
+      "frames": 150,
+      "topic": "plant",
+      "segments": [
+        49
+      ],
+      "text": "जो घने छाया देते और उसके नीचे अनार, अंजीर और जैतून जैसे पेड़ उपते।",
+      "src": "mg",
+      "template": "ripples",
+      "palette": 1,
+      "seed": 1357
+    },
+    {
+      "n": 52,
+      "start": 238.4,
+      "end": 243.4,
+      "frames": 150,
+      "topic": "map",
+      "segments": [
+        50
+      ],
+      "text": "जो घने छाया देते और उसके नीचे अनार, अंजीर और जैतून जैसे पेड़ उपते। इजिप्ट का सिवा ओएसिस इसका बहतरीन एक्जांपल है। इजिप्ट का सिवा ओएसिस इसका बहतरीन एक्जांपल है।",
+      "src": "mg",
+      "template": "rings",
+      "palette": 4,
+      "seed": 1364
+    },
+    {
+      "n": 53,
+      "start": 243.4,
+      "end": 247.9,
+      "frames": 135,
+      "topic": "rain",
+      "segments": [
+        51
+      ],
+      "text": "यहां 200 के आसपास खुदरती चश्मे हैं और यह जगे एक गहरी जगे पर है,",
+      "src": "mg",
+      "template": "ripples",
+      "palette": 7,
+      "seed": 1371
+    },
+    {
+      "n": 54,
+      "start": 247.9,
+      "end": 251.7,
+      "frames": 114,
+      "topic": "map",
+      "segments": [
+        52
+      ],
+      "text": "जहां जमीन का स्थार समुदर की सता से भी नीचे है",
+      "src": "mg",
+      "template": "streams",
+      "palette": 2,
+      "seed": 1378
+    },
+    {
+      "n": 55,
+      "start": 251.7,
+      "end": 257.9,
+      "frames": 186,
+      "topic": "map",
+      "segments": [
+        53
+      ],
+      "text": "जहां जमीन का स्थार समुदर की सता से भी नीचे है यानि वहां पानी का बहाव जमीन के नीचे से होता है और जिन्दगी वही दिकती है यानि वहां पानी का बहाव जमीन के नीचे से होता",
+      "src": "mg",
+      "template": "globe",
+      "palette": 5,
+      "seed": 1385
+    },
+    {
+      "n": 56,
+      "start": 257.9,
+      "end": 264.3,
+      "frames": 192,
+      "topic": "rain",
+      "segments": [
+        54,
+        55
+      ],
+      "text": "अब ऊँट की बात ऊँट को लोग अक्सर कहते हैं कि ये अपने कुबडे में पानी स्टोर करता है",
+      "src": "mg",
+      "template": "rain",
+      "palette": 0,
+      "seed": 1392
+    },
+    {
+      "n": 57,
+      "start": 264.3,
+      "end": 268.8,
+      "frames": 135,
+      "topic": "rain",
+      "segments": [
+        56,
+        57
+      ],
+      "text": "ये गलत फैमी है उंट के कूबरे में पानी नहीं फैट होता है",
+      "src": "mg",
+      "template": "waves",
+      "palette": 3,
+      "seed": 1399
+    },
+    {
+      "n": 58,
+      "start": 268.8,
+      "end": 272.0,
+      "frames": 96,
+      "topic": "animal",
+      "segments": [
+        58
+      ],
+      "text": "जब उंट को खाना नहीं मिलता तो वो इस फैट को तोड़ता है",
+      "src": "mg",
+      "template": "ripples",
+      "palette": 6,
+      "seed": 1406
+    },
+    {
+      "n": 59,
+      "start": 272.0,
+      "end": 276.0,
+      "frames": 120,
+      "topic": "rain",
+      "segments": [
+        59,
+        60
+      ],
+      "text": "और इस से एनजी मिलती है इस प्रोसेस में पानी भी बनता है",
+      "src": "mg",
+      "template": "ripples",
+      "palette": 1,
+      "seed": 1413
+    },
+    {
+      "n": 60,
+      "start": 276.0,
+      "end": 279.6,
+      "frames": 108,
+      "topic": "rain",
+      "segments": [
+        61
+      ],
+      "text": "और उंट एक बार में बहुत जादा पानी भी पी सकता है",
+      "src": "mg",
+      "template": "rain",
+      "palette": 4,
+      "seed": 1420
+    },
+    {
+      "n": 61,
+      "start": 279.6,
+      "end": 285.7,
+      "frames": 183,
+      "topic": "desert",
+      "segments": [
+        62,
+        63
+      ],
+      "text": "और सबसे ज़रूरी बात रेगिस्तान में जिन्दगी का असली राज है धीरज",
+      "src": "mg",
+      "template": "dust",
+      "palette": 7,
+      "seed": 1427
+    },
+    {
+      "n": 62,
+      "start": 285.7,
+      "end": 292.3,
+      "frames": 198,
+      "topic": "ice",
+      "segments": [
+        64
+      ],
+      "text": "जानवर और इनसान दोनों के लिए बचने का तरीका है गर्मी में आराम करना और ठंडी रात में काम करना",
+      "src": "mg",
+      "template": "snow",
+      "palette": 2,
+      "seed": 1434
+    },
+    {
+      "n": 63,
+      "start": 292.3,
+      "end": 298.1,
+      "frames": 174,
+      "topic": "ice",
+      "segments": [
+        65
+      ],
+      "text": "रेगिस्तान की ρात बहुत ठंडी होती है क्योंकि सूखी हवा में गर्मी जल्दी निकल जाती है",
+      "src": "mg",
+      "template": "streams",
+      "palette": 5,
+      "seed": 1441
+    },
+    {
+      "n": 64,
+      "start": 298.1,
+      "end": 302.733,
+      "frames": 139,
+      "topic": "ice",
+      "segments": [
+        66
+      ],
+      "text": "रेगिस्तान की ρात बहुत ठंडी होती है क्योंकि सूखी हवा में गर्मी जल्दी निकल जाती है और कई रेगिस्तानों में औसत तापमान लगभग 38 डिग्री के आसपास पहुंचाता है।",
+      "src": "mg",
+      "template": "globe",
+      "palette": 0,
+      "seed": 1448
+    },
+    {
+      "n": 65,
+      "start": 302.733,
+      "end": 307.367,
+      "frames": 139,
+      "topic": "ice",
+      "segments": [
+        66
+      ],
+      "text": "रेगिस्तान की ρात बहुत ठंडी होती है क्योंकि सूखी हवा में गर्मी जल्दी निकल जाती है और कई रेगिस्तानों में औसत तापमान लगभग 38 डिग्री के आसपास पहुंचाता है।",
+      "src": "mg",
+      "template": "snow",
+      "palette": 3,
+      "seed": 1455
+    },
+    {
+      "n": 66,
+      "start": 307.367,
+      "end": 312.0,
+      "frames": 139,
+      "topic": "ice",
+      "segments": [
+        66
+      ],
+      "text": "रेगिस्तान की ρात बहुत ठंडी होती है क्योंकि सूखी हवा में गर्मी जल्दी निकल जाती है और कई रेगिस्तानों में औसत तापमान लगभग 38 डिग्री के आसपास पहुंचाता है।",
+      "src": "mg",
+      "template": "streams",
+      "palette": 6,
+      "seed": 1462
+    },
+    {
+      "n": 67,
+      "start": 312.0,
+      "end": 317.3,
+      "frames": 159,
+      "topic": "desert",
+      "segments": [
+        67
+      ],
+      "text": "और कई रेगिस्तानों में औसत तापमान लगभग 38 डिग्री के आसपास पहुंचाता है।",
+      "src": "mg",
+      "template": "dunes",
+      "palette": 1,
+      "seed": 1469
+    },
+    {
+      "n": 68,
+      "start": 317.3,
+      "end": 320.4,
+      "frames": 93,
+      "topic": "none",
+      "segments": [
+        68
+      ],
+      "text": "लेकिन रात होते सब बदल जाता है।",
+      "src": "mg",
+      "template": "rings",
+      "palette": 4,
+      "seed": 1476
+    },
+    {
+      "n": 69,
+      "start": 320.4,
+      "end": 325.3,
+      "frames": 147,
+      "topic": "temp",
+      "segments": [
+        69
+      ],
+      "text": "सुखी हवा में गर्मी जल्दी उड़ जाती है और रात का तापमान काफी नीचे गिर सकता है।",
+      "src": "nasa",
+      "file": "GSFC_20160120_Temp_m12133_Graph.mp4",
+      "in_s": 0.0
+    },
+    {
+      "n": 70,
+      "start": 325.3,
+      "end": 327.9,
+      "frames": 78,
+      "topic": "none",
+      "segments": [
+        70
+      ],
+      "text": "कभी-कभी शून्य के भी नीचे।",
+      "src": "mg",
+      "template": "streams",
+      "palette": 2,
+      "seed": 1490
+    },
+    {
+      "n": 71,
+      "start": 327.9,
+      "end": 332.5,
+      "frames": 138,
+      "topic": "desert",
+      "segments": [
+        71
+      ],
+      "text": "हम, यानी एक ही दिन में रेगिस्तान एक भटी भी है और एक फ्रीजर भी.",
+      "src": "mg",
+      "template": "sun",
+      "palette": 5,
+      "seed": 1497
+    },
+    {
+      "n": 72,
+      "start": 332.5,
+      "end": 337.0,
+      "frames": 135,
+      "topic": "desert",
+      "segments": [
+        72
+      ],
+      "text": "हम, यानी एक ही दिन में रेगिस्तान एक भटी भी है और एक फ्रीजर भी. ये टेंप्रिचर का उतार चड़ाव ही रेगिस्तान की सबसे बड़ी मुश्किल है. ये टेंप्रिचर का उतार चड़ाव ही रे",
+      "src": "mg",
+      "template": "dust",
+      "palette": 0,
+      "seed": 1504
+    },
+    {
+      "n": 73,
+      "start": 337.0,
+      "end": 340.0,
+      "frames": 90,
+      "topic": "animal",
+      "segments": [
+        73
+      ],
+      "text": "जानवर इसलिए जादा तर रात को गुमते हैं",
+      "src": "mg",
+      "template": "streams",
+      "palette": 3,
+      "seed": 1511
+    },
+    {
+      "n": 74,
+      "start": 340.0,
+      "end": 344.5,
+      "frames": 135,
+      "topic": "desert",
+      "segments": [
+        74
+      ],
+      "text": "और कई रेत में रहने वाले जीव दिन में रेत के अंदर छिप जाते हैं",
+      "src": "mg",
+      "template": "dunes",
+      "palette": 6,
+      "seed": 1518
+    },
+    {
+      "n": 75,
+      "start": 344.5,
+      "end": 350.2,
+      "frames": 171,
+      "topic": "desert",
+      "segments": [
+        75
+      ],
+      "text": "और हवा की बात करें तो रेगिस्तान में तेज हवाएं रेत को एक जगा से दूसरी जगा ले जाती हैं",
+      "src": "mg",
+      "template": "sun",
+      "palette": 1,
+      "seed": 1525
+    },
+    {
+      "n": 76,
+      "start": 350.2,
+      "end": 358.2,
+      "frames": 240,
+      "topic": "desert",
+      "segments": [
+        76
+      ],
+      "text": "ये रेत का तुफान कभी-कभी कई दिनों तक चलता है और इसी से तिबे बनने और बिगडने का सिलसिला चलता रहता है।",
+      "src": "mg",
+      "template": "dust",
+      "palette": 4,
+      "seed": 1532
+    },
+    {
+      "n": 77,
+      "start": 358.2,
+      "end": 363.8,
+      "frames": 168,
+      "topic": "desert",
+      "segments": [
+        77
+      ],
+      "text": "यही रेत कभी बहुत दूर तक उड़े तो हवा में धूल बनकर समुंदर पार भी पहुँच जाती है।",
+      "src": "mg",
+      "template": "dunes",
+      "palette": 7,
+      "seed": 1539
+    },
+    {
+      "n": 78,
+      "start": 363.8,
+      "end": 371.6,
+      "frames": 234,
+      "topic": "map",
+      "segments": [
+        78
+      ],
+      "text": "सहारा की धूल कई बार अमज़ॉन जंगल तक और यूरप तक पहुँचती है। ये भी एक हैरान करने वाली बात है।",
+      "src": "mg",
+      "template": "rings",
+      "palette": 2,
+      "seed": 1546
+    },
+    {
+      "n": 79,
+      "start": 371.6,
+      "end": 376.867,
+      "frames": 158,
+      "topic": "desert",
+      "segments": [
+        79
+      ],
+      "text": "यानि रेगिस्तान सिर्फ एक जगा नहीं, एक सिस्टम है। रेत, हवा, गर्मी, पानी और जीव सब एक दूसरे से जोड़ी हुई कड़ी हैं।",
+      "src": "mg",
+      "template": "sun",
+      "palette": 5,
+      "seed": 1553
+    },
+    {
+      "n": 80,
+      "start": 376.867,
+      "end": 382.1,
+      "frames": 157,
+      "topic": "desert",
+      "segments": [
+        79
+      ],
+      "text": "यानि रेगिस्तान सिर्फ एक जगा नहीं, एक सिस्टम है। रेत, हवा, गर्मी, पानी और जीव सब एक दूसरे से जोड़ी हुई कड़ी हैं।",
+      "src": "mg",
+      "template": "dust",
+      "palette": 0,
+      "seed": 1560
+    },
+    {
+      "n": 81,
+      "start": 382.1,
+      "end": 387.3,
+      "frames": 156,
+      "topic": "rain",
+      "segments": [
+        80
+      ],
+      "text": "और जब कोई एक कड़ी तूट जाती है, जैसे पानी कम हो जाये, तो पूरा सिस्टम बदलने लगता है.",
+      "src": "mg",
+      "template": "waves",
+      "palette": 3,
+      "seed": 1567
+    },
+    {
+      "n": 82,
+      "start": 387.3,
+      "end": 391.8,
+      "frames": 135,
+      "topic": "desert",
+      "segments": [
+        81
+      ],
+      "text": "और जब कोई एक कड़ी तूट जाती है, जैसे पानी कम हो जाये, तो पूरा सिस्टम बदलने लगता है. इसलिए आज साइंटिस रेगिस्तानों को स्रिफ रेद की नजर से नहीं देखते. इसलिए आज साइं",
+      "src": "mg",
+      "template": "dunes",
+      "palette": 6,
+      "seed": 1574
+    },
+    {
+      "n": 83,
+      "start": 391.8,
+      "end": 397.3,
+      "frames": 165,
+      "topic": "none",
+      "segments": [
+        82
+      ],
+      "text": "वो उने एक जिन्दा सिस्टम की तरह देखते हैं जहां छोटी सी तबदीली भी बड़े असर ला सकती है",
+      "src": "mg",
+      "template": "dust",
+      "palette": 1,
+      "seed": 1581
+    },
+    {
+      "n": 84,
+      "start": 397.3,
+      "end": 402.067,
+      "frames": 143,
+      "topic": "quiz",
+      "segments": [
+        83
+      ],
+      "text": "अब सबसे एहम सवाल रेगिस्तान कैसे बनता है? इसकी कई वज़े हैं और अकसर ये वज़ें एक साथ काम करती हैं",
+      "src": "nasa",
+      "file": "jscm001441_Top_20_Earth_Images_of_2020-4kMP4.mp4",
+      "in_s": 10.0
+    },
+    {
+      "n": 85,
+      "start": 402.067,
+      "end": 406.8,
+      "frames": 142,
+      "topic": "quiz",
+      "segments": [
+        83
+      ],
+      "text": "अब सबसे एहम सवाल रेगिस्तान कैसे बनता है? इसकी कई वज़े हैं और अकसर ये वज़ें एक साथ काम करती हैं",
+      "src": "mg",
+      "template": "globe",
+      "palette": 7,
+      "seed": 1595
+    },
+    {
+      "n": 86,
+      "start": 406.8,
+      "end": 409.5,
+      "frames": 81,
+      "topic": "none",
+      "segments": [
+        84
+      ],
+      "text": "पहली वज़ा है Sub-Tropical High Pressure.",
+      "src": "mg",
+      "template": "sun",
+      "palette": 2,
+      "seed": 1602
+    },
+    {
+      "n": 87,
+      "start": 409.5,
+      "end": 415.7,
+      "frames": 186,
+      "topic": "temp",
+      "segments": [
+        85
+      ],
+      "text": "पहली वज़ा है Sub-Tropical High Pressure. दुनिया के 30 डिग्री North और 30 डिग्री South के आसपास हवा नीचे उतरती है. दुनिया के 30 डिग्री North और 30 डिग्री South क",
+      "src": "mg",
+      "template": "thermo",
+      "palette": 5,
+      "seed": 1609
+    },
+    {
+      "n": 88,
+      "start": 415.7,
+      "end": 418.4,
+      "frames": 81,
+      "topic": "desert",
+      "segments": [
+        86
+      ],
+      "text": "नीचे उतरती हवा बादल नहीं बनने देती. नीचे उतरती हवा बादल नहीं बनने देती. इसलिए सहारा जैसे रेगिस्तान बनने में ये सबसे बड़ा रोल निभाती है.",
+      "src": "mg",
+      "template": "sun",
+      "palette": 0,
+      "seed": 1616
+    },
+    {
+      "n": 89,
+      "start": 418.4,
+      "end": 422.5,
+      "frames": 123,
+      "topic": "desert",
+      "segments": [
+        87
+      ],
+      "text": "इसलिए सहारा जैसे रेगिस्तान बनने में ये सबसे बड़ा रोल निभाती है.",
+      "src": "mg",
+      "template": "dust",
+      "palette": 3,
+      "seed": 1623
+    },
+    {
+      "n": 90,
+      "start": 422.5,
+      "end": 425.1,
+      "frames": 78,
+      "topic": "desert",
+      "segments": [
+        88
+      ],
+      "text": "इसलिए सहारा जैसे रेगिस्तान बनने में ये सबसे बड़ा रोल निभाती है. दूसरी वज़ा है Rain Shadow. दूसरी वज़ा है Rain Shadow.",
+      "src": "mg",
+      "template": "dunes",
+      "palette": 6,
+      "seed": 1630
+    },
+    {
+      "n": 91,
+      "start": 425.1,
+      "end": 429.7,
+      "frames": 138,
+      "topic": "dust",
+      "segments": [
+        89
+      ],
+      "text": "जब हवा परवत से टकराती है तो वो उपर उठकर बारिश ते दिती है",
+      "src": "nasa",
+      "file": "GSFC_20150224_CALIPSO_m11775_Saharan_Dust_CloseUp.mp4",
+      "in_s": 0.0
+    },
+    {
+      "n": 92,
+      "start": 429.7,
+      "end": 433.0,
+      "frames": 99,
+      "topic": "drought",
+      "segments": [
+        90
+      ],
+      "text": "पर जब वो दूसरी तरव जाती है तो सूखी होती है",
+      "src": "mg",
+      "template": "bars",
+      "palette": 4,
+      "seed": 1644
+    },
+    {
+      "n": 93,
+      "start": 433.0,
+      "end": 438.2,
+      "frames": 156,
+      "topic": "sea",
+      "segments": [
+        91,
+        92
+      ],
+      "text": "और वहाँ डेगिस्तान बन जाता है तीसरी वज़ा है थंडी समुदरी धारा",
+      "src": "mg",
+      "template": "waves",
+      "palette": 7,
+      "seed": 1651
+    },
+    {
+      "n": 94,
+      "start": 438.2,
+      "end": 440.8,
+      "frames": 78,
+      "topic": "sea",
+      "segments": [
+        93
+      ],
+      "text": "तीसरी वज़ा है थंडी समुदरी धारा जैसे नामेब और अटकामा के साथ है जैसे नामेब और अटकामा के साथ है",
+      "src": "mg",
+      "template": "streams",
+      "palette": 2,
+      "seed": 1658
+    },
+    {
+      "n": 95,
+      "start": 440.8,
+      "end": 443.9,
+      "frames": 93,
+      "topic": "ice",
+      "segments": [
+        94
+      ],
+      "text": "थंडी धारा उपर की हवा को ठंडा करती है",
+      "src": "mg",
+      "template": "globe",
+      "palette": 5,
+      "seed": 1665
+    },
+    {
+      "n": 96,
+      "start": 443.9,
+      "end": 448.4,
+      "frames": 135,
+      "topic": "sea",
+      "segments": [
+        95,
+        96
+      ],
+      "text": "और नमी कम हो जाती है और चौती वज़ा है समुंदर से दूर होना",
+      "src": "mg",
+      "template": "ripples",
+      "palette": 0,
+      "seed": 1672
+    },
+    {
+      "n": 97,
+      "start": 448.4,
+      "end": 452.833,
+      "frames": 133,
+      "topic": "sea",
+      "segments": [
+        97
+      ],
+      "text": "और चौती वज़ा है समुंदर से दूर होना ये मतलब है के सूखे इलाके",
+      "src": "mg",
+      "template": "waves",
+      "palette": 3,
+      "seed": 1679
+    },
+    {
+      "n": 98,
+      "start": 452.833,
+      "end": 457.267,
+      "frames": 133,
+      "topic": "sea",
+      "segments": [
+        97
+      ],
+      "text": "और चौती वज़ा है समुंदर से दूर होना ये मतलब है के सूखे इलाके",
+      "src": "mg",
+      "template": "streams",
+      "palette": 6,
+      "seed": 1686
+    },
+    {
+      "n": 99,
+      "start": 457.267,
+      "end": 461.7,
+      "frames": 133,
+      "topic": "sea",
+      "segments": [
+        97
+      ],
+      "text": "और चौती वज़ा है समुंदर से दूर होना ये मतलब है के सूखे इलाके",
+      "src": "mg",
+      "template": "ripples",
+      "palette": 1,
+      "seed": 1693
+    },
+    {
+      "n": 100,
+      "start": 461.7,
+      "end": 464.2,
+      "frames": 75,
+      "topic": "drought",
+      "segments": [
+        98
+      ],
+      "text": "ये मतलब है के सूखे इलाके",
+      "src": "nasa",
+      "file": "GSFC_20150212_Drought_m11776_21st_Century_1.mp4",
+      "in_s": 10.0
+    },
+    {
+      "n": 101,
+      "start": 464.2,
+      "end": 468.9,
+      "frames": 141,
+      "topic": "drought",
+      "segments": [
+        99,
+        100
+      ],
+      "text": "जिने dry lands कहते हैं वो और ज्यादा सूखा और बंजर हो जाते हैं।",
+      "src": "mg",
+      "template": "thermo",
+      "palette": 7,
+      "seed": 1707
+    },
+    {
+      "n": 102,
+      "start": 468.9,
+      "end": 471.6,
+      "frames": 81,
+      "topic": "drought",
+      "segments": [
+        101
+      ],
+      "text": "यूएन की 2024 की रिपोर्ट के मताबिक, यूएन की 2024 की रिपोर्ट के मताबिक, पिछले 30 साल में दुनिया की लगभग 3-4 जमीन ज्यादा सूखी हुई है।",
+      "src": "nasa",
+      "file": "GSFC_20190701_Food_m13242_Drought.mp4",
+      "in_s": 10.0
+    },
+    {
+      "n": 103,
+      "start": 471.6,
+      "end": 476.7,
+      "frames": 153,
+      "topic": "drought",
+      "segments": [
+        102
+      ],
+      "text": "पिछले 30 साल में दुनिया की लगभग 3-4 जमीन ज्यादा सूखी हुई है।",
+      "src": "mg",
+      "template": "dust",
+      "palette": 5,
+      "seed": 1721
+    },
+    {
+      "n": 104,
+      "start": 476.7,
+      "end": 482.7,
+      "frames": 180,
+      "topic": "desert",
+      "segments": [
+        103,
+        104
+      ],
+      "text": "ये सर्फ रेगिस्तान का मसला नहीं, ये सर्फ रेगिस्तान का मसला नहीं, बलकि खेती, पानी और इंसान की जिन्दगी का मसला है। बलकि खेती, पानी और इंसान की जिन्दगी का मसला है।",
+      "src": "mg",
+      "template": "sun",
+      "palette": 0,
+      "seed": 1728
+    },
+    {
+      "n": 105,
+      "start": 482.7,
+      "end": 487.167,
+      "frames": 134,
+      "topic": "rain",
+      "segments": [],
+      "text": "बलकि खेती, पानी और इंसान की जिन्दगी का मसला है। पुछ हद तक हम खुद भी हैं।",
+      "src": "mg",
+      "template": "ripples",
+      "palette": 3,
+      "seed": 1735
+    },
+    {
+      "n": 106,
+      "start": 487.167,
+      "end": 491.633,
+      "frames": 134,
+      "topic": "rain",
+      "segments": [],
+      "text": "बलकि खेती, पानी और इंसान की जिन्दगी का मसला है। पुछ हद तक हम खुद भी हैं।",
+      "src": "mg",
+      "template": "rain",
+      "palette": 6,
+      "seed": 1742
+    },
+    {
+      "n": 107,
+      "start": 491.633,
+      "end": 496.1,
+      "frames": 134,
+      "topic": "rain",
+      "segments": [],
+      "text": "बलकि खेती, पानी और इंसान की जिन्दगी का मसला है। पुछ हद तक हम खुद भी हैं।",
+      "src": "mg",
+      "template": "waves",
+      "palette": 1,
+      "seed": 1749
+    },
+    {
+      "n": 108,
+      "start": 496.1,
+      "end": 500.1,
+      "frames": 120,
+      "topic": "none",
+      "segments": [
+        105,
+        106
+      ],
+      "text": "पुछ हद तक हम खुद भी हैं। लेकिन एक उमीद की बात भी है।",
+      "src": "mg",
+      "template": "plants",
+      "palette": 4,
+      "seed": 1756
+    },
+    {
+      "n": 109,
+      "start": 500.1,
+      "end": 503.8,
+      "frames": 111,
+      "topic": "map",
+      "segments": [
+        107
+      ],
+      "text": "थार में पौधे लगाना, पानी बचाना और जमीन का ध्यान रखना,",
+      "src": "mg",
+      "template": "streams",
+      "palette": 7,
+      "seed": 1763
+    },
+    {
+      "n": 110,
+      "start": 503.8,
+      "end": 507.0,
+      "frames": 96,
+      "topic": "map",
+      "segments": [
+        108
+      ],
+      "text": "थार में पौधे लगाना, पानी बचाना और जमीन का ध्यान रखना, इन सबसे कई जगा हर्याली वापस आई है। इन सबसे कई जगा हर्याली वापस आई है।",
+      "src": "mg",
+      "template": "globe",
+      "palette": 2,
+      "seed": 1770
+    },
+    {
+      "n": 111,
+      "start": 507.0,
+      "end": 510.0,
+      "frames": 90,
+      "topic": "none",
+      "segments": [
+        109
+      ],
+      "text": "यानि ये सिर्फ एक कहानी नहीं, एक जदो जहद भी है।",
+      "src": "mg",
+      "template": "bars",
+      "palette": 5,
+      "seed": 1777
+    },
+    {
+      "n": 112,
+      "start": 510.0,
+      "end": 515.3,
+      "frames": 159,
+      "topic": "quiz",
+      "segments": [
+        110,
+        111
+      ],
+      "text": "अब आखरी बात और क्विज पहले एक छोटा सा रीकैप और उसके बाद आप सोचिए",
+      "src": "mg",
+      "template": "bars",
+      "palette": 0,
+      "seed": 1784
+    },
+    {
+      "n": 113,
+      "start": 515.3,
+      "end": 518.6,
+      "frames": 99,
+      "topic": "quiz",
+      "segments": [
+        112,
+        113
+      ],
+      "text": "देखी कितना याद रहता है रीकैप में सुन लीजे",
+      "src": "mg",
+      "template": "rings",
+      "palette": 3,
+      "seed": 1791
+    },
+    {
+      "n": 114,
+      "start": 518.6,
+      "end": 523.5,
+      "frames": 147,
+      "topic": "desert",
+      "segments": [
+        114
+      ],
+      "text": "रेगिस्तान वो जगा है जहां साल में 250 मिलिमीटर से कम बारिश होती है",
+      "src": "mg",
+      "template": "dust",
+      "palette": 6,
+      "seed": 1798
+    },
+    {
+      "n": 115,
+      "start": 523.5,
+      "end": 526.1,
+      "frames": 78,
+      "topic": "desert",
+      "segments": [
+        115
+      ],
+      "text": "सहारा सबसे बड़ा गरम रेगिस्तान है",
+      "src": "mg",
+      "template": "dunes",
+      "palette": 1,
+      "seed": 1805
+    },
+    {
+      "n": 116,
+      "start": 526.1,
+      "end": 529.9,
+      "frames": 114,
+      "topic": "desert",
+      "segments": [
+        116
+      ],
+      "text": "रुबल खाली दुनिया का सबसे बड़ा लगाता रेट का रेगिस्तान है",
+      "src": "mg",
+      "template": "sun",
+      "palette": 4,
+      "seed": 1812
+    },
+    {
+      "n": 117,
+      "start": 529.9,
+      "end": 534.6,
+      "frames": 141,
+      "topic": "map",
+      "segments": [
+        117
+      ],
+      "text": "भारत और पाकिस्तान में है थार और उसका दो तिहाई हिस्सा भारत में",
+      "src": "mg",
+      "template": "rings",
+      "palette": 7,
+      "seed": 1819
+    },
+    {
+      "n": 118,
+      "start": 534.6,
+      "end": 538.5,
+      "frames": 117,
+      "topic": "ice",
+      "segments": [
+        118,
+        119
+      ],
+      "text": "गोबी एक ठंडा रेगिस्तान है कालाहारी आधा सुखा है",
+      "src": "mg",
+      "template": "snow",
+      "palette": 2,
+      "seed": 1826
+    },
+    {
+      "n": 119,
+      "start": 538.5,
+      "end": 545.8,
+      "frames": 219,
+      "topic": "ice",
+      "segments": [
+        120,
+        121
+      ],
+      "text": "नामिब के कोहरे वाली जिन्दगी आटकामा की कम बारिश और एंटाक्टिका का सबसे बड़ा cold desert होना",
+      "src": "mg",
+      "template": "streams",
+      "palette": 5,
+      "seed": 1833
+    },
+    {
+      "n": 120,
+      "start": 545.8,
+      "end": 549.0,
+      "frames": 96,
+      "topic": "quiz",
+      "segments": [
+        122,
+        123
+      ],
+      "text": "ये सब भी आद रखिए अब quiz",
+      "src": "mg",
+      "template": "globe",
+      "palette": 0,
+      "seed": 1840
+    },
+    {
+      "n": 121,
+      "start": 549.0,
+      "end": 552.8,
+      "frames": 114,
+      "topic": "quiz",
+      "segments": [
+        124,
+        125
+      ],
+      "text": "पहला सवाल दुनिया का सबसे बड़ा रेगिस्तान कौन सा है?",
+      "src": "mg",
+      "template": "bars",
+      "palette": 3,
+      "seed": 1847
+    },
+    {
+      "n": 122,
+      "start": 552.8,
+      "end": 556.3,
+      "frames": 105,
+      "topic": "quiz",
+      "segments": [
+        126
+      ],
+      "text": "दुनिया का सबसे बड़ा रेगिस्तान कौन सा है? जवाब है एंटाक्टिका जो एक cold desert है जवाब है एंटाक्टिका जो एक cold desert है",
+      "src": "mg",
+      "template": "rings",
+      "palette": 6,
+      "seed": 1854
+    },
+    {
+      "n": 123,
+      "start": 556.3,
+      "end": 561.4,
+      "frames": 153,
+      "topic": "quiz",
+      "segments": [
+        127,
+        128
+      ],
+      "text": "दूसरा सवाल अरेबिया के सबसे बड़े लागातार रेट के रेगिस्तान का नाम क्या है?",
+      "src": "mg",
+      "template": "globe",
+      "palette": 1,
+      "seed": 1861
+    },
+    {
+      "n": 124,
+      "start": 561.4,
+      "end": 567.7,
+      "frames": 189,
+      "topic": "quiz",
+      "segments": [
+        129,
+        130
+      ],
+      "text": "अरेबिया के सबसे बड़े लागातार रेट के रेगिस्तान का नाम क्या है? जवाब है रूब अलखाली जवाब है रूब अलखाली और तीसरा, रेगिस्तान में एक उंट के कूबड में क्या होता है?",
+      "src": "mg",
+      "template": "bars",
+      "palette": 4,
+      "seed": 1868
+    },
+    {
+      "n": 125,
+      "start": 567.7,
+      "end": 570.3,
+      "frames": 78,
+      "topic": "quiz",
+      "segments": [
+        131
+      ],
+      "text": "और तीसरा, रेगिस्तान में एक उंट के कूबड में क्या होता है? जवाब है फाट, पानी नहीं जवाब है फाट, पानी नहीं",
+      "src": "mg",
+      "template": "rings",
+      "palette": 7,
+      "seed": 1875
+    },
+    {
+      "n": 126,
+      "start": 570.3,
+      "end": 576.0,
+      "frames": 171,
+      "topic": "quiz",
+      "segments": [
+        132
+      ],
+      "text": "और चौथा थार के रेगिस्तान में सबसे एहम जानवर कौन सा है जिसके बारे में हमने अभी सुना",
+      "src": "mg",
+      "template": "globe",
+      "palette": 2,
+      "seed": 1882
+    },
+    {
+      "n": 127,
+      "start": 576.0,
+      "end": 580.5,
+      "frames": 135,
+      "topic": "quiz",
+      "segments": [
+        133
+      ],
+      "text": "जवाब है ग्रेट इंडियन बस्टर जो गोडावन के नाम से भी जाना जाता है",
+      "src": "mg",
+      "template": "bars",
+      "palette": 5,
+      "seed": 1889
+    },
+    {
+      "n": 128,
+      "start": 580.5,
+      "end": 583.8,
+      "frames": 99,
+      "topic": "quiz",
+      "segments": [
+        134
+      ],
+      "text": "अगर आपको ये जवाब सोचने में मज़ा आया हो",
+      "src": "mg",
+      "template": "rings",
+      "palette": 0,
+      "seed": 1896
+    },
+    {
+      "n": 129,
+      "start": 583.8,
+      "end": 587.2,
+      "frames": 102,
+      "topic": "quiz",
+      "segments": [
+        135
+      ],
+      "text": "तो कॉमेंट में बताईए कि आपका फेवरिट रेगिस्तान कौन सा है",
+      "src": "mg",
+      "template": "globe",
+      "palette": 3,
+      "seed": 1903
+    },
+    {
+      "n": 130,
+      "start": 587.2,
+      "end": 589.7,
+      "frames": 75,
+      "topic": "quiz",
+      "segments": [
+        136
+      ],
+      "text": "और अगर आपको ये पॉडकास्ट अच्छा लगा",
+      "src": "mg",
+      "template": "bars",
+      "palette": 6,
+      "seed": 1910
+    },
+    {
+      "n": 131,
+      "start": 589.7,
+      "end": 592.5,
+      "frames": 84,
+      "topic": "quiz",
+      "segments": [
+        137
+      ],
+      "text": "तो इसे अपने दोस्तों के साथ जरूर शेयर कीजे",
+      "src": "mg",
+      "template": "rings",
+      "palette": 1,
+      "seed": 1917
+    },
+    {
+      "n": 132,
+      "start": 592.5,
+      "end": 595.1,
+      "frames": 78,
+      "topic": "quiz",
+      "segments": [
+        138
+      ],
+      "text": "और हमारे अगले एपिसोड का इंतजार कीजे",
+      "src": "mg",
+      "template": "globe",
+      "palette": 4,
+      "seed": 1924
+    },
+    {
+      "n": 133,
+      "start": 595.1,
+      "end": 597.9,
+      "frames": 84,
+      "topic": "quiz",
+      "segments": [
+        139
+      ],
+      "text": "आपका सवाल या सजजेशन हो तो भी भेजिये",
+      "src": "mg",
+      "template": "bars",
+      "palette": 7,
+      "seed": 1931
+    },
+    {
+      "n": 134,
+      "start": 597.9,
+      "end": 600.7,
+      "frames": 84,
+      "topic": "quiz",
+      "segments": [
+        140
+      ],
+      "text": "हम उसको अगले एपिसोड में जरूर शामिल करेंगे",
+      "src": "mg",
+      "template": "rings",
+      "palette": 2,
+      "seed": 1938
+    },
+    {
+      "n": 135,
+      "start": 600.7,
+      "end": 603.7,
+      "frames": 90,
+      "topic": "quiz",
+      "segments": [
+        141,
+        142
+      ],
+      "text": "शुक्रिया सुनने के लिए मैं हूँ रिहान",
+      "src": "mg",
+      "template": "globe",
+      "palette": 5,
+      "seed": 1945
+    },
+    {
+      "n": 136,
+      "start": 603.7,
+      "end": 606.3,
+      "frames": 78,
+      "topic": "quiz",
+      "segments": [
+        143,
+        144
+      ],
+      "text": "और मैं हूँ जोया खुदा हाफिस",
+      "src": "mg",
+      "template": "bars",
+      "palette": 0,
+      "seed": 1952
+    },
+    {
+      "n": 137,
+      "start": 606.3,
+      "end": 612.633,
+      "frames": 190,
+      "topic": "quiz",
+      "segments": [],
+      "text": "खुदा हाफिस",
+      "src": "mg",
+      "template": "rings",
+      "palette": 3,
+      "seed": 1959
+    },
+    {
+      "n": 138,
+      "start": 612.633,
+      "end": 618.967,
+      "frames": 190,
+      "topic": "quiz",
+      "segments": [],
+      "text": "खुदा हाफिस",
+      "src": "mg",
+      "template": "globe",
+      "palette": 6,
+      "seed": 1966
+    }
   ]
- },
- "speakers": {
-  "0": {
-   "name": "Rihan",
-   "note": "lower pitch cluster (estimated from voice pitch, approximate)"
-  },
-  "1": {
-   "name": "Zoya",
-   "note": "higher pitch cluster (estimated, approximate)"
-  }
- },
- "scenes": [
-  {
-   "id": "hook",
-   "start": 0.0,
-   "end": 36.0,
-   "kind": "hook",
-   "title": "रेगिस्तान: सूखी दुनिया का असली राज़",
-   "clip": {
-    "nasa_id": "GSFC_20100909_Desert_m10641_RATS",
-    "in_s": 0,
-    "mask_credit": true
-   },
-   "map": {
-    "type": "globe",
-    "lon": 15,
-    "lat": -23,
-    "scale": 1.6
-   },
-   "motion": [
-    "dune_waves",
-    "sand_drift"
-   ],
-   "transition_out": "wipe_left"
-  },
-  {
-   "id": "main_title",
-   "start": 36.0,
-   "end": 40.0,
-   "kind": "title_card",
-   "number": null,
-   "title": "रेगिस्तान की दुनिया",
-   "clip": {
-    "nasa_id": "JPL-20220622-MARSRf-0001-Mars_Report",
-    "in_s": 20
-   },
-   "motion": [
-    "title_wipe",
-    "sand_drift"
-   ],
-   "transition_out": "circle_iris"
-  },
-  {
-   "id": "t1_atacama",
-   "start": 40.0,
-   "end": 73.6,
-   "kind": "numbered_topic",
-   "number": 1,
-   "title": "अटाकामा: बारिश का इंतज़ार",
-   "clip": {
-    "nasa_id": "GSFC_20160516_GPM_m12126_PrecipFromSpace4K",
-    "in_s": 30
-   },
-   "map": {
-    "type": "zoom",
-    "lon": -69,
-    "lat": -23,
-    "scale": 6
-   },
-   "counters": [
-    {
-     "at": 46,
-     "value": 100000,
-     "label": "वर्ग किमी (लगभग)",
-     "format": "lakh"
-    },
-    {
-     "at": 62,
-     "value": 15,
-     "label": "मिमी सालाना बारिश (औसत)",
-     "format": "int"
-    }
-   ],
-   "transition_out": "slide_up"
-  },
-  {
-   "id": "t2_antarctica",
-   "start": 73.6,
-   "end": 146.5,
-   "kind": "numbered_topic",
-   "number": 2,
-   "title": "अंटार्कटिका: सबसे बड़ा ठंडा रेगिस्तान",
-   "clip": {
-    "nasa_id": "GSFC_20180926_ICESat2_m12977_Antarctica",
-    "in_s": 20
-   },
-   "map": {
-    "type": "globe",
-    "lon": 0,
-    "lat": -82,
-    "scale": 2.2
-   },
-   "counters": [
-    {
-     "at": 80,
-     "value": 14000000,
-     "label": "वर्ग किमी (लगभग)",
-     "format": "int"
-    },
-    {
-     "at": 110,
-     "value": -89,
-     "label": "डिग्री सेल्सियस (वोस्तोक, 1983)",
-     "format": "int"
-    }
-   ],
-   "transition_out": "diagonal_wipe"
-  },
-  {
-   "id": "t3_dunes",
-   "start": 146.5,
-   "end": 204.6,
-   "kind": "numbered_topic",
-   "number": 3,
-   "title": "रेत के टीले और उनकी किस्में",
-   "clip": {
-    "nasa_id": "JPL-20220622-MARSRf-0001-Mars_Report",
-    "in_s": 30
-   },
-   "motion": [
-    "dune_waves",
-    "sand_drift",
-    "dune_types"
-   ],
-   "map": {
-    "type": "zoom",
-    "lon": 134,
-    "lat": -25,
-    "scale": 3,
-    "label": "ऑस्ट्रेलिया"
-   },
-   "transition_out": "wipe_right",
-   "dune_types": [
-    {
-     "at": 152,
-     "text": "बरखान: अर्धचंद्र टीला"
-    },
-    {
-     "at": 166,
-     "text": "सीफ़: तलवार जैसा टीला"
-    },
-    {
-     "at": 180,
-     "text": "स्टार डून: तारे जैसा"
-    }
-   ],
-   "gap_note": "146.5-176.7 s has no speech in the transcript; motion graphics fill it"
-  },
-  {
-   "id": "t4_oasis",
-   "start": 204.6,
-   "end": 257.9,
-   "kind": "numbered_topic",
-   "number": 4,
-   "title": "नखलिस्तान: सिवा ओएसिस",
-   "clip": {
-    "nasa_id": "GSFC_20130523_Wadi_m11290_Saudi_Arabia",
-    "in_s": 0
-   },
-   "map": {
-    "type": "zoom",
-    "lon": 25.5,
-    "lat": 29.2,
-    "scale": 6,
-    "label": "सिवा, मिस्र"
-   },
-   "counters": [
-    {
-     "at": 225,
-     "value": 200,
-     "label": "झरने (लगभग)",
-     "format": "int"
-    }
-   ],
-   "transition_out": "iris"
-  },
-  {
-   "id": "t5_camel",
-   "start": 257.9,
-   "end": 281.5,
-   "kind": "numbered_topic",
-   "number": 5,
-   "title": "ऊंट का कूबड़: पानी या चर्बी?",
-   "clip": {
-    "nasa_id": "GSFC_20100909_Desert_m10641_RATS",
-    "in_s": 100
-   },
-   "motion": [
-    "fat_store_bar",
-    "sand_drift"
-   ],
-   "transition_out": "wipe_left",
-   "fat_bar": {
-    "label_water": "पानी",
-    "label_fat": "चर्बी",
-    "at": 262
-   }
-  },
-  {
-   "id": "t6_day_night",
-   "start": 281.5,
-   "end": 337.0,
-   "kind": "numbered_topic",
-   "number": 6,
-   "title": "दिन गर्म, रात ठंडी",
-   "clip": {
-    "nasa_id": "GSFC_20160120_Temp_m12133_Graph",
-    "in_s": 0
-   },
-   "motion": [
-    "thermo_bar"
-   ],
-   "counters": [],
-   "transition_out": "slide_up",
-   "note_unverified_counter": "38 C average was removed from the screen: no source checked yet (see NOTES.md). The audio still says it."
-  },
-  {
-   "id": "t7_sandstorm",
-   "start": 337.0,
-   "end": 397.3,
-   "kind": "numbered_topic",
-   "number": 7,
-   "title": "रेत का तूफ़ान और धूल",
-   "clip": {
-    "nasa_id": "GSFC_20150224_CALIPSO_m11775_Saharan_Amazon",
-    "in_s": 10
-   },
-   "map": {
-    "type": "arc",
-    "from": [
-     15,
-     22
-    ],
-    "to": [
-     -60,
-     -3
-    ],
-    "label": "सहारा से अमेज़न"
-   },
-   "transition_out": "circle_iris"
-  },
-  {
-   "id": "t8_causes",
-   "start": 397.3,
-   "end": 448.4,
-   "kind": "numbered_topic",
-   "number": 8,
-   "title": "रेगिस्तान कैसे बनते हैं: 4 कारण",
-   "clip": {
-    "nasa_id": "GSFC_20160516_GPM_m12126_PrecipFromSpace4K",
-    "in_s": 60
-   },
-   "motion": [
-    "cause_cards"
-   ],
-   "transition_out": "wipe_left",
-   "causes": [
-    {
-     "at": 400,
-     "text": "30° उत्तर और दक्षिण पर गर्म हवा नीचे उतरती है"
-    },
-    {
-     "at": 413,
-     "text": "पहाड़ों की रेन शैडो: दूसरी तरफ बारिश नहीं"
-    },
-    {
-     "at": 426,
-     "text": "ठंडी समुद्री धारा: नमी कम"
-    },
-    {
-     "at": 439,
-     "text": "समुद्र से दूरी: बीच में सूखा"
-    }
-   ]
-  },
-  {
-   "id": "t9_dry_lands",
-   "start": 448.4,
-   "end": 483.0,
-   "kind": "numbered_topic",
-   "number": 9,
-   "title": "सूखी ज़मीन: संयुक्त राष्ट्र की चेतावनी",
-   "clip": {
-    "nasa_id": "GSFC_20150212_Drought_m11776_21st_Century_1",
-    "in_s": 20
-   },
-   "motion": [
-    "lower_third_quote"
-   ],
-   "note": "UN figure NOT shown until verified (see NOTES.md)",
-   "transition_out": "diagonal_wipe"
-  },
-  {
-   "id": "t10_hope",
-   "start": 483.0,
-   "end": 511.9,
-   "kind": "numbered_topic",
-   "number": 10,
-   "title": "उम्मीद: थार में हरियाली",
-   "clip": {
-    "nasa_id": "jscm001441_Top_20_Earth_Images_of_2020-4kMP4",
-    "in_s": 60
-   },
-   "map": {
-    "type": "zoom",
-    "lon": 72,
-    "lat": 27,
-    "scale": 4,
-    "label": "थार"
-   },
-   "motion": [
-    "plant_growth"
-   ],
-   "transition_out": "slide_up"
-  },
-  {
-   "id": "recap",
-   "start": 511.9,
-   "end": 547.2,
-   "kind": "recap",
-   "title": "खुलासा: मुख्य बातें",
-   "clip": {
-    "nasa_id": "jscm001441_Top_20_Earth_Images_of_2020-4kMP4",
-    "in_s": 0
-   },
-   "motion": [
-    "recap_cards"
-   ],
-   "transition_out": "iris",
-   "items": [
-    {
-     "at": 512,
-     "text": "250 मिमी से कम बारिश = रेगिस्तान"
-    },
-    {
-     "at": 518.6,
-     "text": "सहारा: सबसे बड़ा गर्म रेगिस्तान"
-    },
-    {
-     "at": 526,
-     "text": "रुब अल खाली: सबसे बड़ा लगातार रेत का"
-    },
-    {
-     "at": 534.6,
-     "text": "गोबी: ठंडा रेगिस्तान"
-    },
-    {
-     "at": 538.5,
-     "text": "नामिब: कोहरे से जीवन"
-    },
-    {
-     "at": 540.8,
-     "text": "अटाकामा और अंटार्कटिका"
-    }
-   ]
-  },
-  {
-   "id": "quiz",
-   "start": 547.2,
-   "end": 603.7,
-   "kind": "quiz",
-   "title": "क्विज़: आप कितना जानते हैं?",
-   "clip": {
-    "nasa_id": "GSFC_20171113_Hurricanes_m12772_Aerosols",
-    "in_s": 0
-   },
-   "motion": [
-    "quiz_cards"
-   ],
-   "transition_out": "wipe_right",
-   "items": [
-    {
-     "q_at": 550.1,
-     "a_at": 553.5,
-     "q": "दुनिया का सबसे बड़ा रेगिस्तान कौन सा है?",
-     "a": "अंटार्कटिका (ठंडा रेगिस्तान)"
-    },
-    {
-     "q_at": 557.6,
-     "a_at": 562.0,
-     "q": "अरब के सबसे बड़े लगातार रेत के रेगिस्तान का नाम?",
-     "a": "रुब अल खाली"
-    },
-    {
-     "q_at": 563.9,
-     "a_at": 568.2,
-     "q": "ऊंट के कूबड़ में क्या होता है?",
-     "a": "चर्बी, पानी नहीं"
-    },
-    {
-     "q_at": 570.3,
-     "a_at": 576.0,
-     "q": "थार का सबसे अहम जानवर, जो गोडावण भी कहलाता है?",
-     "a": "ग्रेट इंडियन बस्टर्ड"
-    }
-   ]
-  },
-  {
-   "id": "outro",
-   "start": 603.7,
-   "end": 606.98,
-   "kind": "outro",
-   "title": "अगले एपिसोड का इंतज़ार कीजिए",
-   "clip": {
-    "nasa_id": "GSFC_20170419_EarthFleet_m12586_2017",
-    "in_s": 0
-   },
-   "motion": [
-    "subscribe_card"
-   ],
-   "transition_out": "wipe_left"
-  },
-  {
-   "id": "end_card",
-   "start": 606.98,
-   "end": 618.98,
-   "kind": "end_card",
-   "title": "[CHANNEL NAME]",
-   "clip": {
-    "nasa_id": "GSFC_20170419_EarthFleet_m12586_2017",
-    "in_s": 30
-   },
-   "motion": [
-    "subscribe_card",
-    "end_logo_placeholder"
-   ],
-   "transition_out": null
-  }
- ]
 }

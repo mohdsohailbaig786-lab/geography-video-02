@@ -37,3 +37,19 @@
 - Desert clips for Namib, Atacama, Thar, Gobi, Kalahari, Siwa, Simpson and Rub al Khali were not found in NASA search. Motion graphics are used instead.
 - Facts still unchecked: UN dry-land figure, Thar two-thirds in India, Kalahari half dry, camel hump fat as a number.
 - End card uses the [CHANNEL NAME] placeholder; replace before publishing.
+
+## Re-cut: line-by-line visuals (2026-11-29)
+Repeats before and after:
+- Before: the old scene list (16 scenes, one clip each) had no clip used twice in the list, but each clip was held for a whole scene (30 to 60 s). Repeats inside the old render were not measured at line level, because the old line-level plan was not kept.
+- After: 139 caption lines, each with its own visual (18,569 frames at 30 fps). 19 NASA clips, each used once (0 repeated NASA clips, max 1 use). 120 generated motion-graphic visuals, each with its own seed, so no two are the same.
+
+Clip plan (line by line):
+- Each caption line gets one visual, picked by its topic from the line text (desert 35 lines, quiz 25, ice 18, rain 15, map 14, sea 7, drought 5, dust 4, plant 2, animal 2, temperature 2, no topic 9).
+- NASA footage is used only where a clip fits the topic, at most once.
+- Everything else is a generated motion graphic (charts, maps, quiz cards, drops, dust) with a unique seed.
+- Build scripts: build/line_plan.py (plan), build/make_bg_lines.py (per-line clips), build/mg_templates.py (motion graphics). The plan is stored in scenes.json under line_visuals.
+
+Known limits:
+- Topic matching uses keywords, so some visuals are loose matches. Quiz cards are generic graphics.
+- Some transcript lines repeat in the script; those lines get their own visual each time.
+- The background was re-encoded once after a copy-join gave two wrong clips (around 52 to 59 s). Chunks were re-rendered after that fix. Checks: all 21 chunks decode cleanly, frame count 18,569, no black frames found.
