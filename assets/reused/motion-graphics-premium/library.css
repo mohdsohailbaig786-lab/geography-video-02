@@ -1,0 +1,520 @@
+@font-face { font-family: "Hyv Naskh"; src: url("fonts/noto-naskh-arabic-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Hyv Naskh"; src: url("fonts/noto-naskh-arabic-700.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+
+/* Motion Library: 100 CSS/SVG/canvas tiles. Premium deep-green + gold. No external assets. */
+
+@property --p { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
+@property --a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+
+/* ---------- Page ---------- */
+.lib-main { padding: 96px 16px 56px; max-width: 1120px; margin: 0 auto; }
+.lib-head h1 { font-family: var(--serif); font-size: 30px; line-height: 1.2; font-weight: 600; color: var(--gold-hi); }
+.lib-head p { margin-top: 8px; color: var(--muted); font-size: 15px; }
+.lib-tools { display: grid; gap: 12px; margin: 22px 0 8px; }
+.lib-search {
+  width: 100%; padding: 13px 16px; border-radius: 14px; font: inherit; font-size: 16px;
+  color: var(--cream); background: rgba(2, 16, 11, 0.7); border: 1px solid var(--line);
+}
+.lib-search::placeholder { color: #7f9a8c; }
+.lib-search:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(226, 182, 90, 0.18); }
+.chips { display: flex; gap: 8px; overflow-x: auto; padding: 2px 0 6px; scrollbar-width: none; }
+.chips::-webkit-scrollbar { display: none; }
+.chip {
+  flex: 0 0 auto; border: 1px solid var(--line); background: rgba(8, 44, 32, 0.6); color: var(--muted);
+  border-radius: 999px; padding: 8px 14px; font: inherit; font-size: 14px; cursor: pointer;
+}
+.chip[aria-pressed="true"] { background: linear-gradient(135deg, var(--gold-hi), var(--gold-lo)); color: #02100b; border-color: transparent; font-weight: 600; }
+.lib-count { font-size: 13px; color: var(--muted); min-height: 1.2em; }
+
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (min-width: 720px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; } }
+@media (min-width: 1000px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.tile[hidden] { display: none; }
+
+.tile {
+  min-width: 0; cursor: zoom-in; border-radius: 16px; padding: 8px 8px 10px;
+  background: linear-gradient(180deg, rgba(8, 44, 32, 0.85), rgba(2, 16, 11, 0.95));
+  border: 1px solid var(--line); box-shadow: 0 18px 30px -24px rgba(0, 0, 0, 0.8);
+}
+.tile:focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 2px; }
+.tile .cat { display: block; font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); margin: 6px 4px 0; }
+.tile h3 { font-size: 14px; font-weight: 600; color: var(--cream); margin: 2px 4px 0; line-height: 1.35; }
+
+/* ---------- Stage (shared) ---------- */
+.stage {
+  position: relative; height: 124px; overflow: hidden; border-radius: 12px;
+  background: radial-gradient(circle at 50% 30%, #12503a 0%, #03150e 75%);
+  display: flex; align-items: center; justify-content: center; isolation: isolate;
+  font-family: var(--serif); color: var(--gold-hi);
+}
+.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.stage i { display: none; position: absolute; }
+.stage .t { position: relative; z-index: 2; font-size: 21px; font-weight: 700; line-height: 1.15; text-align: center; white-space: nowrap; max-width: 100%; }
+.stage .t span { display: inline-block; }
+.stage .t .ln { display: block; }
+.stage .t .ln + .ln { font-size: 0.7em; color: var(--cream); font-weight: 500; }
+.stage .ar { font-family: "Hyv Naskh", "Noto Naskh Arabic", "Scheherazade New", "Amiri", "Geeza Pro", "Traditional Arabic", serif; direction: rtl; font-size: 24px; font-weight: 700; white-space: normal; text-align: center; line-height: 1.55; max-width: 92%; }
+
+/* Animation only runs while the tile is on screen (.on is set by IntersectionObserver). */
+.stage, .stage * { animation-play-state: paused; }
+.on .stage *, .on .stage { animation-play-state: running; }
+
+/* Reduced motion: no animation, base state is the visible end state. */
+@media (prefers-reduced-motion: reduce) {
+  .stage, .stage * { animation: none !important; transition: none !important; }
+}
+
+/* Tile preview for the enlarged dialog */
+.big-wrap { position: relative; }
+.big-wrap .stage { height: min(56vh, 420px); border-radius: 16px; }
+.big-wrap .stage .t { font-size: clamp(26px, 6vw, 44px); }
+.big-wrap .stage .ar { font-size: clamp(34px, 8vw, 58px); }
+.big-wrap .stage .t .ln + .ln { font-size: 0.6em; }
+
+/* ---------- Dialog ---------- */
+.big-dlg {
+  width: min(94vw, 720px); max-width: 94vw; border: 1px solid var(--line); border-radius: 20px; padding: 14px;
+  background: #041a12; color: var(--cream); box-shadow: 0 40px 80px -30px #000;
+}
+.big-dlg::backdrop { background: rgba(0, 0, 0, 0.72); }
+.big-dlg h2 { font-family: var(--serif); font-size: 20px; color: var(--gold-hi); margin: 10px 4px 0; font-weight: 600; }
+.big-dlg .cat { color: var(--gold); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; margin: 0 4px; display: block; }
+.big-close {
+  margin-top: 12px; width: 100%; padding: 12px; border-radius: 12px; border: 1px solid var(--line);
+  background: rgba(8, 44, 32, 0.8); color: var(--cream); font: inherit; font-size: 15px; cursor: pointer;
+}
+
+/* =========================================================
+   KINETIC TEXT (kin01-kin25): letters split, or whole word
+   ========================================================= */
+.kin .t span { display: inline-block; }
+
+.kin01 .t span { animation: kin01 3s ease-out infinite; animation-delay: calc(var(--i) * 0.09s); }
+@keyframes kin01 { 0% { opacity: 0; transform: translateY(0.6em); } 20%, 70% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-0.3em); } }
+
+.kin02 .t span { animation: kin02 2.6s cubic-bezier(0.3, 1.6, 0.6, 1) infinite; animation-delay: calc(var(--i) * 0.1s); }
+@keyframes kin02 { 0% { transform: translateY(-1.3em); } 25%, 100% { transform: none; } }
+
+.kin03 .t span { animation: kin03 1.6s ease-in-out infinite; animation-delay: calc(var(--i) * -0.12s); }
+@keyframes kin03 { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-0.5em); } }
+
+.kin04 .t span { animation: kin04 3s ease-out infinite; animation-delay: calc(var(--i) * 0.08s); }
+@keyframes kin04 { 0% { filter: blur(10px); opacity: 0; } 30%, 75% { filter: blur(0); opacity: 1; } 100% { filter: blur(10px); opacity: 0; } }
+
+.kin05 .t span { animation: kin05 2.8s ease-in-out infinite; animation-delay: calc(var(--i) * 0.1s); }
+@keyframes kin05 { 0% { transform: scale(0); } 25% { transform: scale(1.3); } 35%, 100% { transform: scale(1); } }
+
+.kin06 { perspective: 400px; }
+.kin06 .t span { animation: kin06 3s ease-out infinite; animation-delay: calc(var(--i) * 0.1s); }
+@keyframes kin06 { 0% { transform: rotateX(90deg); opacity: 0; } 25%, 80% { transform: rotateX(0); opacity: 1; } 100% { transform: rotateX(-90deg); opacity: 0; } }
+
+.kin07 .t span { animation: kin07 2.8s cubic-bezier(0.2, 0.8, 0.2, 1) infinite; animation-delay: calc(var(--i) * 0.07s); }
+@keyframes kin07 { 0% { transform: translateX(-1.2em) skewX(35deg); opacity: 0; } 30%, 75% { transform: none; opacity: 1; } 100% { transform: translateX(1.2em) skewX(-35deg); opacity: 0; } }
+
+.kin08 .t { background: linear-gradient(90deg, var(--gold-lo) 0%, var(--gold-hi) 50%, var(--gold-lo) 100%) 0 0 / 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: kin08 2.4s linear infinite; }
+@keyframes kin08 { from { background-position: 100% 0; } to { background-position: -120% 0; } }
+
+.kin09 .t { display: inline-block; overflow: hidden; white-space: nowrap; border-right: 3px solid var(--gold); animation: kin09 4s steps(10, end) infinite; }
+@keyframes kin09 { 0% { max-width: 0; } 60%, 100% { max-width: 100%; } }
+
+.kin10 .t { animation: kin10 3.2s ease-in-out infinite; }
+@keyframes kin10 { 0%, 100% { letter-spacing: 0.02em; } 50% { letter-spacing: 0.42em; } }
+
+.kin11 .t { color: var(--gold-hi); -webkit-text-stroke: 1px var(--gold-hi); animation: kin11 3s ease-in-out infinite; }
+@keyframes kin11 { 0%, 100% { color: transparent; } 45%, 60% { color: var(--gold-hi); } }
+
+.kin12 .t { animation: kin12 0.5s steps(2) infinite; }
+@keyframes kin12 { 0% { transform: translate(-4px, 1px); } 50% { transform: translate(4px, -2px); } 100% { transform: translate(-3px, 2px); } }
+
+.kin13 .t span { animation: kin13 3s ease-in-out infinite; animation-delay: calc(var(--i) * 0.12s); }
+@keyframes kin13 { 0% { transform: rotate(-360deg) scale(0.4); } 30%, 80% { transform: none; } 100% { transform: rotate(0deg) scale(1); } }
+
+.kin14 .t span { transform-origin: 50% -0.6em; animation: kin14 2.2s ease-in-out infinite alternate; animation-delay: calc(var(--i) * -0.15s); }
+@keyframes kin14 { from { transform: rotate(-22deg); } to { transform: rotate(22deg); } }
+
+.kin15 .t { animation: kin15 2.4s ease-in-out infinite; }
+@keyframes kin15 { 0%, 100% { transform: scale(0.92); text-shadow: 0 0 0 transparent; } 50% { transform: scale(1.08); text-shadow: 0 0 22px rgba(246, 220, 146, 0.75); } }
+
+.kin16 .t { animation: kin16 2.6s steps(4) infinite; }
+@keyframes kin16 { 0% { text-shadow: 4px 0 0 var(--green), -4px 0 0 var(--gold); } 50% { text-shadow: -4px 2px 0 var(--green), 4px -2px 0 var(--gold); } 100% { text-shadow: 0 4px 0 var(--green), 0 -4px 0 var(--gold); } }
+
+.kin17 .t { animation: kin17 3s cubic-bezier(0.6, 0, 0.2, 1) infinite; }
+@keyframes kin17 { 0% { clip-path: inset(0 50% 0 50%); } 40%, 75% { clip-path: inset(0 0 0 0); } 100% { clip-path: inset(0 50% 0 50%); } }
+
+.kin18 { perspective: 300px; }
+.kin18 .t span { animation: kin18 2.6s ease-in-out infinite; animation-delay: calc(var(--i) * 0.1s); }
+@keyframes kin18 { 0%, 100% { transform: rotateY(-70deg); } 40%, 60% { transform: rotateY(0deg); } }
+
+.kin19 .t span { animation: kin19 1.4s ease-out infinite; animation-delay: calc(var(--i) * 0.14s); }
+@keyframes kin19 { 0% { transform: none; } 15% { transform: translateY(-0.5em) scaleY(1.1); } 30%, 100% { transform: none; } }
+
+.kin20 .t { position: relative; }
+.kin20 .t::after { content: ""; position: absolute; left: 0; right: 0; bottom: -8px; height: 3px; background: var(--gold); transform-origin: left; animation: kin20 2.6s ease-in-out infinite; }
+@keyframes kin20 { 0% { transform: scaleX(0); transform-origin: left; } 45% { transform: scaleX(1); transform-origin: left; } 55% { transform: scaleX(1); transform-origin: right; } 100% { transform: scaleX(0); transform-origin: right; } }
+
+.kin21 .t span { animation: kin21 2.4s ease-in infinite; animation-delay: calc(var(--i) * 0.08s); }
+@keyframes kin21 { 0% { transform: translateY(-2em); opacity: 0; } 25%, 70% { transform: none; opacity: 1; } 100% { transform: translateY(2em); opacity: 0; } }
+
+.kin22 .t span { animation: kin22 1.8s steps(1, end) infinite; animation-delay: calc(var(--i) * 0.11s); }
+@keyframes kin22 { 0% { opacity: 1; } 50% { opacity: 0.12; } }
+
+.kin23 .t { position: relative; overflow: hidden; padding: 0 0.3em; }
+.kin23 .t::before { content: ""; position: absolute; inset: 0; background: var(--gold); transform: translateX(101%); animation: kin23 2.8s cubic-bezier(0.6, 0, 0.3, 1) infinite; }
+@keyframes kin23 { 0% { transform: translateX(-101%); } 40%, 55% { transform: translateX(0); } 100% { transform: translateX(101%); } }
+
+.kin24 .t { animation: kin24 2.8s cubic-bezier(0.3, 1.4, 0.5, 1) infinite; }
+@keyframes kin24 { 0% { transform: scaleX(0.35); letter-spacing: 0; } 40%, 70% { transform: scaleX(1); letter-spacing: 0.1em; } 100% { transform: scaleX(0.35); letter-spacing: 0; } }
+
+.kin25 .t { background: linear-gradient(180deg, var(--gold-hi), var(--gold-lo)) no-repeat; background-size: 100% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: kin25 3s ease-in-out infinite; }
+@keyframes kin25 { 0%, 100% { background-size: 100% 0%; } 45%, 65% { background-size: 100% 100%; } }
+
+/* =========================================================
+   CAPTIONS FOR REELS (cap01-cap15)
+   ========================================================= */
+.cap .t span { display: inline-block; }
+
+.cap01 .t span { border-radius: 6px; padding: 0 0.2em; animation: cap01 2.4s steps(1, end) infinite; animation-delay: calc(var(--i) * 0.4s); }
+@keyframes cap01 { 0% { background: var(--green); color: var(--cream); } 25%, 100% { background: transparent; color: var(--gold-hi); } }
+
+.cap02 .t { background: linear-gradient(90deg, var(--gold-hi) 50%, rgba(244, 239, 225, 0.3) 50%) 0 0 / 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: cap02 3s linear infinite; }
+@keyframes cap02 { from { background-position: 100% 0; } to { background-position: 0 0; } }
+
+.cap03 .t { background: var(--gold); color: #02100b; padding: 0.25em 0.6em; border-radius: 10px; animation: cap03 2.4s cubic-bezier(0.3, 1.5, 0.5, 1) infinite; }
+@keyframes cap03 { 0% { transform: scale(0.5); opacity: 0; } 20%, 75% { transform: scale(1); opacity: 1; } 100% { transform: scale(0.5); opacity: 0; } }
+
+.cap04 .t { background: rgba(2, 16, 11, 0.88); color: var(--cream); padding: 0.3em 0.7em; border-radius: 6px; border-bottom: 3px solid var(--gold); animation: cap04 3s ease-out infinite; }
+@keyframes cap04 { 0% { transform: translateY(140%); } 25%, 75% { transform: translateY(0); } 100% { transform: translateY(140%); } }
+
+.cap .t { white-space: normal; max-width: 92%; line-height: 1.3; }
+.cap05 .t { display: flex; flex-direction: column; gap: 4px; }
+.cap05 .ln { display: block; animation: cap05 3.2s ease-out infinite; }
+.cap05 .ln + .ln { animation-name: cap05b; }
+@keyframes cap05 { 0% { transform: translateX(-120%); opacity: 0; } 25%, 80% { transform: none; opacity: 1; } 100% { transform: translateX(-120%); opacity: 0; } }
+@keyframes cap05b { 0% { transform: translateX(120%); opacity: 0; } 25%, 80% { transform: none; opacity: 1; } 100% { transform: translateX(120%); opacity: 0; } }
+
+.cap06 .t span { animation: cap06 2.4s ease-out infinite; animation-delay: calc(var(--i) * 0.35s); }
+@keyframes cap06 { 0% { transform: scale(0.4); opacity: 0; } 15% { transform: scale(1.15); opacity: 1; } 25%, 85% { transform: scale(1); opacity: 1; } 100% { transform: scale(0.4); opacity: 0; } }
+
+.cap07 .t span { position: relative; }
+.cap07 .t span::after { content: ""; position: absolute; left: 0; right: 0; bottom: -5px; height: 3px; background: var(--gold); transform: scaleX(0); transform-origin: left; animation: cap07 2.4s ease-out infinite; animation-delay: calc(var(--i) * 0.4s); }
+@keyframes cap07 { 0% { transform: scaleX(0); } 20%, 60% { transform: scaleX(1); } 61%, 100% { transform: scaleX(0); } }
+
+.cap08 .t { animation: cap08 2s ease-in-out infinite; }
+@keyframes cap08 { 0%, 100% { text-shadow: 0 0 1px rgba(246, 220, 146, 0.1); color: #b9955a; } 50% { text-shadow: 0 0 22px rgba(246, 220, 146, 1), 0 0 48px rgba(226, 182, 90, 0.9); color: #fff3cf; } }
+
+.cap09 .t { display: grid; }
+.cap09 .ln { grid-area: 1 / 1; animation: cap09 4s ease-in-out infinite; }
+.cap09 .ln + .ln { opacity: 0; animation-name: cap09b; }
+@keyframes cap09 { 0%, 40% { opacity: 1; } 50%, 90% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes cap09b { 0%, 40% { opacity: 0; } 50%, 90% { opacity: 1; } 100% { opacity: 0; } }
+
+.cap10 .t { display: flex; flex-direction: column; height: 1.3em; overflow: hidden; }
+.cap10 .ln { animation: cap10 4.5s ease-in-out infinite; animation-delay: calc(var(--i) * -1.5s); }
+@keyframes cap10 { 0% { transform: translateY(120%); } 25%, 60% { transform: translateY(0); } 100% { transform: translateY(-120%); } }
+
+.cap11 .t { position: relative; padding: 0.35em 0.7em; }
+.cap11 .t::before, .cap11 .t::after { content: ""; position: absolute; width: 18px; height: 18px; border: 3px solid var(--gold); animation: cap11 2s ease-in-out infinite; }
+.cap11 .t::before { left: 0; top: 0; border-right: 0; border-bottom: 0; }
+.cap11 .t::after { right: 0; bottom: 0; border-left: 0; border-top: 0; }
+@keyframes cap11 { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(5px, 5px); } }
+
+.cap12 .t { position: relative; background: var(--cream); color: #02100b; border-radius: 16px; padding: 0.35em 0.8em; transform-origin: 0 100%; animation: cap12 2.6s cubic-bezier(0.3, 1.4, 0.5, 1) infinite; }
+.cap12 .t::after { content: ""; position: absolute; left: 14px; bottom: -9px; border: 9px solid transparent; border-top-color: var(--cream); border-bottom: 0; }
+@keyframes cap12 { 0% { transform: scale(0.2); } 25%, 75% { transform: scale(1); } 100% { transform: scale(0.2); } }
+
+.cap13 .t { background: linear-gradient(90deg, var(--green) 50%, var(--gold-lo) 50%) 0 0 / 200% 100%; color: var(--cream); padding: 0.3em 0.6em; border-radius: 8px; animation: cap13 3s steps(2, end) infinite; }
+@keyframes cap13 { from { background-position: 0 0; } to { background-position: -100% 0; } }
+
+.cap14 .t span { animation: cap14 3s ease-in-out infinite; animation-delay: calc(var(--i) * 0.5s); }
+@keyframes cap14 { 0%, 100% { transform: scale(1); color: var(--cream); } 25%, 45% { transform: scale(1.55); color: var(--gold-hi); } 60% { transform: scale(1); color: var(--cream); } }
+
+.cap15 .t { position: relative; padding: 0.2em 0.4em; }
+.cap15 .t::before { content: ""; position: absolute; left: -0.2em; right: -0.2em; top: 18%; bottom: 18%; background: rgba(226, 182, 90, 0.35); border-radius: 4px; transform-origin: left; animation: cap15 2.8s ease-in-out infinite; }
+@keyframes cap15 { 0% { transform: scaleX(0); } 40%, 80% { transform: scaleX(1); } 100% { transform: scaleX(0); transform-origin: right; } }
+
+/* =========================================================
+   LOWER THIRDS AND TITLE CARDS (l01-l15)
+   ========================================================= */
+.low .t { font-size: 18px; }
+.low .t .ln { text-align: left; }
+
+.l01 .t { background: linear-gradient(90deg, rgba(31, 122, 85, 0.95), rgba(31, 122, 85, 0)); padding: 0.4em 1.1em 0.4em 0.9em; border-left: 4px solid var(--gold); text-align: left; animation: l01 3.2s cubic-bezier(0.2, 0.8, 0.2, 1) infinite; }
+@keyframes l01 { 0% { transform: translateX(-115%); } 25%, 75% { transform: translateX(0); } 100% { transform: translateX(-115%); } }
+
+.l02 .t { padding-bottom: 10px; position: relative; }
+.l02 .t::after { content: ""; position: absolute; left: 50%; bottom: 0; width: 100%; height: 2px; background: var(--gold); transform: translateX(-50%) scaleX(0); animation: l02 2.6s ease-in-out infinite; }
+@keyframes l02 { 0%, 10% { transform: translateX(-50%) scaleX(0); } 45%, 80% { transform: translateX(-50%) scaleX(1); } 100% { transform: translateX(-50%) scaleX(0); } }
+
+.l03 { background: none; }
+.l03 .t { background: var(--green); padding: 0.45em 1em; border-radius: 6px; animation: l03 3s ease-in-out infinite; }
+@keyframes l03 { 0% { transform: scaleX(0.05); } 35%, 75% { transform: scaleX(1); } 100% { transform: scaleX(0.05); } }
+
+.l04 .t { display: flex; flex-direction: column; align-items: center; }
+.l04 .ln { display: block; animation: l04 3s ease-in-out infinite; }
+.l04 .ln:first-child { font-size: 1em; }
+.l04 .ln + .ln { animation-name: l04b; }
+@keyframes l04 { 0%, 15% { transform: translateY(40px); opacity: 0; } 35%, 80% { transform: none; opacity: 1; } 100% { transform: translateY(-40px); opacity: 0; } }
+@keyframes l04b { 0%, 15% { transform: translateY(-40px); opacity: 0; } 35%, 80% { transform: none; opacity: 1; } 100% { transform: translateY(40px); opacity: 0; } }
+
+.l05 i { display: block; background: var(--gold); }
+.l05 i:nth-of-type(1) { left: 10px; right: 10px; top: 10px; height: 2px; transform-origin: left; animation: l05 3s ease-in-out infinite; }
+.l05 i:nth-of-type(2) { right: 10px; top: 10px; bottom: 10px; width: 2px; transform-origin: top; animation: l05 3s ease-in-out infinite 0.25s; }
+.l05 i:nth-of-type(3) { left: 10px; right: 10px; bottom: 10px; height: 2px; transform-origin: right; animation: l05 3s ease-in-out infinite 0.5s; }
+.l05 i:nth-of-type(4) { left: 10px; top: 10px; bottom: 10px; width: 2px; transform-origin: bottom; animation: l05 3s ease-in-out infinite 0.75s; }
+@keyframes l05 { 0%, 10% { transform: scale(0); } 40%, 80% { transform: scale(1); } 100% { transform: scale(0); } }
+
+.l06 { overflow: hidden; }
+.l06 .t { position: absolute; left: 0; right: 0; top: 50%; margin-top: -0.6em; white-space: nowrap; animation: l06 7s linear infinite; }
+@keyframes l06 { from { transform: translateX(100%); } to { transform: translateX(-100%); } }
+.l06 .t { font-size: 17px; color: var(--gold-hi); }
+
+.l07 .t { background: rgba(2, 16, 11, 0.9); padding: 0.4em 0.9em; border-top: 3px solid var(--gold); box-shadow: 0 12px 20px rgba(0, 0, 0, 0.6); animation: l07 3s ease-out infinite; }
+@keyframes l07 { 0% { transform: translateY(110%); } 25%, 75% { transform: translateY(0); } 100% { transform: translateY(110%); } }
+
+.l08 .t { width: 96px; height: 96px; display: flex; align-items: center; justify-content: center; border-radius: 50%; border: 3px solid var(--gold); background: radial-gradient(circle, var(--green), #03150e); font-size: 15px; animation: l08 3s cubic-bezier(0.3, 1.3, 0.5, 1) infinite; }
+@keyframes l08 { 0% { transform: rotate(-360deg) scale(0.2); } 30%, 80% { transform: rotate(0) scale(1); } 100% { transform: rotate(0) scale(0.2); opacity: 0.2; } }
+
+.l09 .t { font-size: 22px; color: var(--gold-hi); letter-spacing: 0.06em; animation: l09t 3s ease-in-out infinite; }
+.l09 i { display: block; left: 0; right: 0; background: #010b07; z-index: 1; }
+.l09 i:nth-of-type(1) { top: 0; height: 50%; transform-origin: top; animation: l09a 3s ease-in-out infinite; }
+.l09 i:nth-of-type(2) { bottom: 0; height: 50%; transform-origin: bottom; animation: l09b 3s ease-in-out infinite; }
+@keyframes l09a { 0%, 15% { transform: translateY(-100%); } 40%, 70% { transform: translateY(0); } 100% { transform: translateY(-100%); } }
+@keyframes l09b { 0%, 15% { transform: translateY(100%); } 40%, 70% { transform: translateY(0); } 100% { transform: translateY(100%); } }
+@keyframes l09t { 0%, 100% { opacity: 0.4; } 50% { opacity: 1; } }
+
+.l10 .t { display: flex; flex-direction: column; }
+.l10 .ln:first-child { font-size: 0.62em; letter-spacing: 0.35em; text-transform: uppercase; color: var(--gold); font-weight: 600; animation: l10a 3s ease-out infinite; }
+.l10 .ln + .ln { animation: l10b 3s ease-out infinite; }
+@keyframes l10a { 0% { transform: translateY(-10px); opacity: 0; } 20%, 80% { transform: none; opacity: 1; } 100% { transform: translateY(-10px); opacity: 0; } }
+@keyframes l10b { 0% { transform: translateY(20px); opacity: 0; } 25%, 80% { transform: none; opacity: 1; } 100% { transform: translateY(20px); opacity: 0; } }
+
+.l11 .t { border-left: 4px solid var(--gold); padding: 0.1em 0 0.1em 0.6em; text-align: left; position: relative; }
+.l11 .t { animation: l11 3s ease-in-out infinite; transform-origin: top; }
+@keyframes l11 { 0% { clip-path: inset(0 0 100% 0); } 40%, 80% { clip-path: inset(0 0 0 0); } 100% { clip-path: inset(0 0 100% 0); } }
+
+.l12 { perspective: 500px; }
+.l12 .t { background: linear-gradient(160deg, var(--green), #03150e); padding: 0.6em 1.1em; border-radius: 10px; border: 1px solid var(--gold); transform-origin: center; animation: l12 3s ease-in-out infinite; }
+@keyframes l12 { 0% { transform: rotateX(-90deg); } 30%, 75% { transform: rotateX(0); } 100% { transform: rotateX(90deg); } }
+
+.l13 .t { color: var(--gold-hi); text-shadow: 0 0 12px rgba(226, 182, 90, 0.5); }
+
+.l14 .t { background: var(--gold); color: #02100b; padding: 0.35em 1em 0.35em 0.8em; border-radius: 0 10px 10px 0; margin-left: -14px; text-align: left; animation: l14 3s cubic-bezier(0.2, 0.9, 0.2, 1) infinite; }
+.l14 .t .ln + .ln { color: #02100b; font-size: 0.75em; font-weight: 600; }
+@keyframes l14 { 0% { transform: translateX(-100%); } 30%, 75% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
+
+.l15 i { display: block; inset: 14px; border-radius: 50%; border: 2px solid var(--gold); clip-path: inset(0 0 100% 0); animation: l15 3s ease-in-out infinite; }
+.l15 .t { font-size: 18px; }
+@keyframes l15 { 0% { clip-path: inset(0 0 100% 0); transform: rotate(0deg); } 40%, 75% { clip-path: inset(0 0 0 0); transform: rotate(0deg); } 100% { clip-path: inset(0 0 0 0); transform: rotate(180deg); } }
+
+/* =========================================================
+   TRANSITIONS AND WIPES (tr01-tr15). i panels, text on top.
+   ========================================================= */
+.tr i { display: block; inset: 0; background: var(--gold); }
+.tr .t { font-size: 20px; color: #fff8e0; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85); }
+
+.tr01 i { animation: tr01 2.6s cubic-bezier(0.6, 0, 0.3, 1) infinite; }
+@keyframes tr01 { 0% { clip-path: inset(0 100% 0 0); } 40%, 75% { clip-path: inset(0 0 0 0); } 100% { clip-path: inset(0 0 0 100%); } }
+
+.tr02 i { animation: tr02 2.6s cubic-bezier(0.6, 0, 0.3, 1) infinite; }
+@keyframes tr02 { 0% { clip-path: inset(0 0 0 100%); } 40%, 75% { clip-path: inset(0 0 0 0); } 100% { clip-path: inset(0 100% 0 0); } }
+
+.tr03 i { animation: tr03 2.8s ease-in-out infinite; }
+@keyframes tr03 { 0% { clip-path: circle(0% at 50% 50%); } 45%, 75% { clip-path: circle(75% at 50% 50%); } 100% { clip-path: circle(0% at 50% 50%); } }
+
+.tr04 i { animation: tr04 2.8s ease-in-out infinite; }
+@keyframes tr04 { 0% { clip-path: polygon(0 0, 0 0, 0 0); } 45%, 75% { clip-path: polygon(0 0, 300% 0, 0 300%); } 100% { clip-path: polygon(0 0, 0 0, 0 0); } }
+
+.tr05 i { background: repeating-linear-gradient(90deg, var(--gold) 0 14%, var(--gold-lo) 14% 16%); transform-origin: left; animation: tr05 2.6s ease-in-out infinite; }
+@keyframes tr05 { 0% { transform: scaleX(0); } 40%, 75% { transform: scaleX(1); } 100% { transform: scaleX(0); transform-origin: right; } }
+
+.tr06 i { background: repeating-conic-gradient(var(--gold) 0 25%, var(--green) 0 50%) 0 0 / 40px 40px; animation: tr06 2.4s steps(4, end) infinite; }
+@keyframes tr06 { 0% { background-size: 4px 4px; } 50% { background-size: 40px 40px; } 100% { background-size: 4px 4px; } }
+
+.tr07 i { animation: tr07 2.6s cubic-bezier(0.6, 0, 0.3, 1) infinite; }
+@keyframes tr07 { 0% { transform: translateY(100%); } 40%, 75% { transform: translateY(0); } 100% { transform: translateY(-100%); } }
+
+.tr08 i { width: 50%; top: 0; bottom: 0; background: linear-gradient(90deg, var(--gold-lo), var(--gold)); }
+.tr08 i:nth-of-type(1) { left: 0; animation: tr08a 3s ease-in-out infinite; }
+.tr08 i:nth-of-type(2) { left: auto; right: 0; animation: tr08b 3s ease-in-out infinite; }
+@keyframes tr08a { 0%, 35% { transform: translateX(0); } 65%, 100% { transform: translateX(-100%); } }
+@keyframes tr08b { 0%, 35% { transform: translateX(0); } 65%, 100% { transform: translateX(100%); } }
+
+.tr09 i { background: radial-gradient(circle, var(--gold-hi), var(--gold) 60%, var(--gold-lo)); animation: tr09 2.8s ease-in infinite; }
+@keyframes tr09 { 0% { transform: scale(0); opacity: 0; } 50%, 75% { transform: scale(1); opacity: 1; } 100% { transform: scale(3); opacity: 0; } }
+
+.tr10 i { --p: 100%; background: conic-gradient(var(--gold) var(--p), transparent 0); animation: tr10 2.8s linear infinite; }
+@keyframes tr10 { 0% { --p: 0%; } 80% { --p: 100%; } 100% { --p: 100%; } }
+
+.tr11 i:nth-of-type(2) { background: var(--green); transform: translateX(-100%); animation: tr11a 2.4s ease-in-out infinite; }
+.tr11 i:nth-of-type(3) { background: var(--gold); animation: tr11b 2.4s ease-in-out infinite; }
+@keyframes tr11a { 0% { transform: translateX(0); } 40%, 60% { transform: translateX(-100%); } 100% { transform: translateX(0); } }
+@keyframes tr11b { 0% { transform: translateX(100%); } 40%, 60% { transform: translateX(0); } 100% { transform: translateX(100%); } }
+.tr11 i:nth-of-type(2) { display: block; }
+
+.tr12 { perspective: 500px; }
+.tr12 i { transform-origin: left; animation: tr12 2.6s ease-in-out infinite; }
+@keyframes tr12 { 0% { transform: rotateY(90deg); } 40%, 75% { transform: rotateY(0deg); } 100% { transform: rotateY(-90deg); } }
+
+.tr13 i { animation: tr13 2.8s ease-in-out infinite; }
+@keyframes tr13 { 0% { clip-path: polygon(50% 50%, 50% 50%, 50% 50%, 50% 50%); } 45%, 75% { clip-path: polygon(50% -60%, 160% 50%, 50% 160%, -60% 50%); } 100% { clip-path: polygon(50% 50%, 50% 50%, 50% 50%, 50% 50%); } }
+
+.tr14 i { animation: tr14 2.8s ease-in-out infinite; }
+@keyframes tr14 { 0% { clip-path: circle(0% at 0 0); } 45%, 75% { clip-path: circle(160% at 0 0); } 100% { clip-path: circle(0% at 0 0); } }
+
+.tr15 i { display: none; }
+
+/* =========================================================
+   COUNTERS, PROGRESS, TIMERS (n01-n10)
+   ========================================================= */
+.n01 .t { font-size: 40px; font-variant-numeric: tabular-nums; color: var(--gold-hi); }
+.n01 .t::after { content: "%"; font-size: 0.6em; margin-left: 2px; }
+
+.n02 i { --p: 75%; display: block; width: 104px; height: 104px; border-radius: 50%; left: 50%; top: 50%; transform: translate(-50%, -50%); background: conic-gradient(var(--gold) var(--p), rgba(246, 220, 146, 0.12) 0); -webkit-mask: radial-gradient(circle, transparent 60%, #000 61%); mask: radial-gradient(circle, transparent 60%, #000 61%); animation: n02 3s ease-in-out infinite; }
+.n02 .t { font-size: 20px; }
+@keyframes n02 { 0%, 10% { --p: 0%; } 70%, 100% { --p: 75%; } }
+
+.n03 .t { font-size: 18px; }
+.n03 { flex-direction: column; justify-content: center; gap: 12px; padding: 0 14px; }
+.n03::after { content: ""; display: block; width: 100%; height: 12px; border-radius: 99px; background: rgba(246, 220, 146, 0.12); position: absolute; left: 14px; right: 14px; bottom: 26px; width: auto; }
+.n03 i { display: block; left: 14px; bottom: 26px; height: 12px; width: calc(100% - 28px); border-radius: 99px; background: linear-gradient(90deg, var(--green), var(--gold)); transform-origin: left; animation: n03 3s ease-out infinite; z-index: 1; }
+.n03 .t { position: absolute; top: 26px; }
+@keyframes n03 { 0% { transform: scaleX(0); } 60%, 100% { transform: scaleX(0.6); } }
+
+.n04 { flex-direction: column; gap: 14px; }
+.n04 .t { position: absolute; top: 14px; font-size: 16px; }
+.n04 i { display: block; position: absolute; bottom: 34px; height: 22px; width: 15%; border-radius: 6px; background: var(--gold); animation: n04 2.4s steps(1, end) infinite; }
+.n04 i:nth-of-type(1) { left: 12px; animation-delay: 0s; }
+.n04 i:nth-of-type(2) { left: calc(12px + 17%); animation-delay: -0.4s; }
+.n04 i:nth-of-type(3) { left: calc(12px + 34%); animation-delay: -0.8s; }
+.n04 i:nth-of-type(4) { left: calc(12px + 51%); animation-delay: -1.2s; }
+.n04 i:nth-of-type(5) { left: calc(12px + 68%); animation-delay: -1.6s; }
+.n04 i:nth-of-type(6) { left: calc(12px + 85%); width: 10%; animation-delay: -2.0s; }
+@keyframes n04 { 0% { background: rgba(246, 220, 146, 0.12); } 50%, 100% { background: var(--gold); } }
+
+.n05 svg { position: absolute; width: 112px; height: 112px; transform: rotate(-90deg); }
+.n05 .track { fill: none; stroke: rgba(246, 220, 146, 0.14); stroke-width: 8; }
+.n05 .arc { fill: none; stroke: var(--gold); stroke-width: 8; stroke-linecap: round; stroke-dasharray: 282.7; animation: n05 3s linear infinite; }
+.n05 .t { font-size: 18px; }
+@keyframes n05 { 0% { stroke-dashoffset: 282.7; } 75%, 100% { stroke-dashoffset: 70; } }
+
+.n06 .t { font-size: 17px; position: absolute; bottom: 8px; left: 0; right: 0; }
+
+.n07 .t { display: flex; gap: 6px; }
+.n07 .col { display: block; height: 1.15em; width: 0.7em; overflow: hidden; }
+.n07 .rail { display: block; animation: n07 5s steps(10, end) infinite; }
+.n07 .rail b { display: block; height: 1.15em; font-weight: 700; color: var(--gold-hi); text-align: center; }
+.n07 .col:nth-child(2) .rail { animation-duration: 3s; animation-delay: -1s; }
+.n07 .col:nth-child(3) .rail { animation-duration: 1.5s; animation-delay: -0.5s; }
+@keyframes n07 { from { transform: translateY(0); } to { transform: translateY(-10.5em); } }
+.n07 .t { font-size: 34px; }
+
+.n08 .t { font-size: 17px; position: absolute; bottom: 12px; left: 0; right: 0; }
+.n08 i { display: block; position: absolute; top: 40%; width: 18px; height: 18px; border-radius: 50%; background: var(--gold); animation: n08 2.4s steps(1, end) infinite; }
+.n08 i:nth-of-type(1) { left: 18%; animation-delay: 0s; }
+.n08 i:nth-of-type(2) { left: 30%; animation-delay: -0.4s; }
+.n08 i:nth-of-type(3) { left: 42%; animation-delay: -0.8s; }
+.n08 i:nth-of-type(4) { left: 54%; animation-delay: -1.2s; }
+.n08 i:nth-of-type(5) { left: 66%; animation-delay: -1.6s; }
+.n08 i:nth-of-type(6) { left: 78%; animation-delay: -2.0s; }
+@keyframes n08 { 0% { background: var(--gold-hi); box-shadow: 0 0 12px var(--gold); } 40%, 100% { background: rgba(246, 220, 146, 0.15); box-shadow: none; } }
+
+.n09 .t { font-size: 17px; position: absolute; bottom: 10px; left: 0; right: 0; }
+.n09 i { display: block; width: 4px; height: 52px; left: calc(50% - 2px); bottom: 36px; background: var(--gold-hi); border-radius: 4px; transform-origin: 50% 100%; animation: n09 3s ease-in-out infinite alternate; }
+.n09::before { content: ""; position: absolute; width: 120px; height: 60px; left: 50%; bottom: 36px; transform: translateX(-50%); border-radius: 120px 120px 0 0; border: 6px solid rgba(246, 220, 146, 0.2); border-bottom: 0; }
+@keyframes n09 { from { transform: rotate(-60deg); } to { transform: rotate(60deg); } }
+
+.n10 i { --a: 270deg; display: block; width: 96px; height: 96px; left: 50%; top: 50%; transform: translate(-50%, -50%); border-radius: 50%; background: conic-gradient(var(--gold) var(--a), rgba(246, 220, 146, 0.1) 0); animation: n10 4s linear infinite; }
+.n10 .t { font-size: 15px; position: relative; z-index: 3; background: #03150e; border-radius: 50%; width: 64px; height: 64px; display: flex; align-items: center; justify-content: center; }
+@keyframes n10 { from { --a: 0deg; } to { --a: 360deg; } }
+
+/* =========================================================
+   ARABIC AND ISLAMIC TEXT (ar01-ar10). Words are never split into letters.
+   ========================================================= */
+.ar01 .ar { background: linear-gradient(100deg, var(--gold-lo) 0%, var(--gold-hi) 45%, var(--gold-lo) 60%); background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: ar01 3.2s linear infinite; }
+@keyframes ar01 { from { background-position: 100% 0; } to { background-position: -150% 0; } }
+
+.ar02 .ar { animation: ar02 3s ease-out infinite; }
+@keyframes ar02 { 0% { opacity: 0; transform: translateY(18px); } 25%, 75% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-12px); } }
+
+.ar03 .ar { animation: ar03 3s cubic-bezier(0.6, 0, 0.3, 1) infinite; }
+@keyframes ar03 { 0% { clip-path: inset(0 0 0 100%); } 45%, 75% { clip-path: inset(0 0 0 0); } 100% { clip-path: inset(0 100% 0 0); } }
+
+.ar04 .ar { animation: ar04 2.4s ease-in-out infinite; }
+@keyframes ar04 { 0%, 100% { text-shadow: 0 0 2px rgba(246, 220, 146, 0.2); transform: scale(0.96); } 50% { text-shadow: 0 0 24px rgba(246, 220, 146, 0.95); transform: scale(1.05); } }
+
+.ar05 .t { position: absolute; }
+.ar05 svg { position: absolute; width: 130px; height: 130px; animation: ar05 12s linear infinite; }
+.ar05 text { fill: var(--gold-hi); font-size: 15px; font-weight: 700; font-family: "Hyv Naskh", "Noto Naskh Arabic", "Scheherazade New", "Amiri", "Geeza Pro", serif; letter-spacing: 1px; }
+.ar05 .ring-text { display: none; }
+@keyframes ar05 { to { transform: rotate(360deg); } }
+.ar05 .t { font-size: 22px; }
+
+.ar06 .ar { animation: ar06 3s ease-out infinite; }
+.ar06 i { display: block; inset: 14px; border: 2px solid var(--gold); border-radius: 12px; animation: ar06f 3s ease-in-out infinite; }
+@keyframes ar06 { 0% { transform: scale(0.3); opacity: 0; } 30%, 80% { transform: scale(1); opacity: 1; } 100% { transform: scale(0.3); opacity: 0; } }
+@keyframes ar06f { 0%, 20% { clip-path: inset(50% 50% 50% 50%); } 50%, 80% { clip-path: inset(0 0 0 0); } 100% { clip-path: inset(50% 50% 50% 50%); } }
+
+.ar07 .ar { position: relative; z-index: 2; animation: ar07 4s ease-in-out infinite; }
+@keyframes ar07 { 0%, 100% { opacity: 0.7; transform: scale(0.97); } 50% { opacity: 1; transform: scale(1.03); } }
+
+.ar08 .ar { animation: ar08 3s ease-out infinite; }
+.ar08 .rule { display: block; left: 30%; right: 30%; bottom: 26px; height: 2px; background: var(--gold); transform-origin: center; animation: ar08r 3s ease-out infinite; }
+@keyframes ar08 { 0% { transform: translateY(40px); opacity: 0; } 30%, 80% { transform: none; opacity: 1; } 100% { transform: translateY(-20px); opacity: 0; } }
+@keyframes ar08r { 0%, 20% { transform: scaleX(0); } 50%, 100% { transform: scaleX(1); } }
+
+.ar09 .ar span { display: inline-block; animation: ar09 3s ease-out infinite; animation-delay: calc(var(--i) * 0.5s); }
+@keyframes ar09 { 0% { opacity: 0; transform: scale(0.6); } 15%, 75% { opacity: 1; transform: none; } 100% { opacity: 0; transform: scale(0.6); } }
+
+.ar10 .ar { transform-origin: 50% -40px; animation: ar10 3.6s ease-in-out infinite alternate; }
+.ar10 .ar::before { content: ""; position: absolute; left: 50%; top: -40px; width: 2px; height: 40px; background: var(--gold); }
+@keyframes ar10 { from { transform: rotate(-8deg); } to { transform: rotate(8deg); } }
+
+/* =========================================================
+   LOADERS AND SPINNERS (sp01-sp10)
+   ========================================================= */
+.sp01 i { display: block; width: 62px; height: 62px; border-radius: 50%; border: 5px solid rgba(246, 220, 146, 0.15); border-top-color: var(--gold); left: 50%; top: 50%; margin: -31px 0 0 -31px; animation: sp01 0.9s linear infinite; }
+@keyframes sp01 { to { transform: rotate(360deg); } }
+
+.sp02 { gap: 10px; }
+.sp02 i { display: block; position: static; width: 16px; height: 16px; border-radius: 50%; background: var(--gold); animation: sp02 1.2s ease-in-out infinite; }
+.sp02 i:nth-of-type(2) { animation-delay: -0.15s; }
+.sp02 i:nth-of-type(3) { animation-delay: -0.3s; }
+@keyframes sp02 { 0%, 80%, 100% { transform: translateY(0); opacity: 0.5; } 40% { transform: translateY(-18px); opacity: 1; } }
+
+.sp03 { gap: 6px; align-items: flex-end; }
+.sp03 i { display: block; position: static; width: 12px; height: 54px; border-radius: 4px; background: linear-gradient(var(--gold-hi), var(--gold-lo)); transform-origin: bottom; animation: sp03 1s ease-in-out infinite; }
+.sp03 i:nth-of-type(1) { animation-delay: -0.2s; }
+.sp03 i:nth-of-type(2) { animation-delay: -0.5s; }
+.sp03 i:nth-of-type(3) { animation-delay: -0.8s; }
+.sp03 i:nth-of-type(4) { animation-delay: -0.35s; }
+.sp03 i:nth-of-type(5) { animation-delay: -0.65s; }
+@keyframes sp03 { 0%, 100% { transform: scaleY(0.25); } 50% { transform: scaleY(1); } }
+
+.sp04 i { display: block; width: 100%; height: 100%; left: 0; top: 0; border-radius: 50%; animation: sp04 1.4s linear infinite; }
+.sp04 i::before { content: ""; position: absolute; left: 50%; top: 14px; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 12px var(--gold); }
+@keyframes sp04 { to { transform: rotate(360deg); } }
+
+.sp05 i { display: block; width: 52px; height: 52px; left: 50%; top: 50%; margin: -26px 0 0 -26px; border-radius: 50%; background: var(--gold); box-shadow: 14px -4px 0 0 #082c20; animation: sp05 2s linear infinite; }
+@keyframes sp05 { to { transform: rotate(360deg); } }
+
+.sp06 i { display: block; width: 48px; height: 48px; left: 50%; top: 50%; margin: -24px 0 0 -24px; background: linear-gradient(135deg, var(--gold-hi), var(--gold-lo)); animation: sp06 2.4s ease-in-out infinite; }
+@keyframes sp06 { 0%, 100% { border-radius: 4px; transform: rotate(0deg); } 25% { border-radius: 50%; transform: rotate(90deg); } 50% { border-radius: 4px; transform: rotate(180deg); } 75% { border-radius: 50%; transform: rotate(270deg); } }
+
+.sp07 i { display: block; width: 140px; height: 140px; left: 50%; top: 50%; margin: -70px 0 0 -70px; border-radius: 50%; border: 2px solid var(--gold); animation: sp07 2.4s ease-out infinite; }
+.sp07 i:nth-of-type(2) { animation-delay: -0.8s; }
+.sp07 i:nth-of-type(3) { animation-delay: -1.6s; }
+@keyframes sp07 { 0% { transform: scale(0.1); opacity: 1; } 100% { transform: scale(1); opacity: 0; } }
+
+.sp08 { overflow: hidden; }
+.sp08 i { display: block; position: absolute; left: 0; top: 50%; margin-top: -4px; height: 8px; width: 40%; border-radius: 8px; background: linear-gradient(90deg, transparent, var(--gold), transparent); animation: sp08 1.6s ease-in-out infinite alternate; }
+@keyframes sp08 { from { transform: translateX(-20%); } to { transform: translateX(160%); } }
+
+.sp09 i { display: block; width: 100px; height: 100px; left: 50%; top: 50%; margin: -50px 0 0 -50px; border-radius: 50%; border: 4px dashed var(--gold); animation: sp09 3s linear infinite; }
+@keyframes sp09 { to { transform: rotate(-360deg); } }
+
+.sp10 .t { display: none; }
+
+/* Tiles with canvas get their label area clean */
+.stage canvas + .t { position: absolute; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
