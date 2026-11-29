@@ -11,5 +11,13 @@ Folders:
 - `SOURCES.md` - where each asset and fact came from
 - `CREDITS.md` - licences and credits
 - `NOTES.md` - facts to check and items not done
-- `scenes.json` - timeline that maps audio segments to scenes and assets (added in the next step)
+- `scenes.json` - timeline that maps audio segments to scenes and assets
+- `build/` - scripts: captions, audio mix, background build, overlay renderer
+- `previews/` - 30 second preview clip
 - `assets/` - fonts, map data, libraries, reused code, transcript, NASA clip manifest
+
+## Full video
+
+The full video (1920x1080, 30 fps, about 619 s, with the mixed audio) is in the GitHub Release `v1.0` as `geography-video-02-1080p.mp4` (about 253 MB). It is not stored in this repo.
+
+Known limits are listed in `NOTES.md`.

@@ -27,3 +27,13 @@
 - Namib dunes over 300 m: Wikipedia says several dunes in the Sossusvlei area exceed 300 m; NASA Earth Observatory gives Big Daddy 325 m. Spoken in the audio only. Source: https://earthobservatory.nasa.gov/images/149130/namib-sand-sea
 - REMOVED from screen: "38 degrees average in many deserts" (no source checked). The audio still says it. Re-add only after a source with a definition of "average" is found.
 - Still not checked: the UN dry-land figure (not on screen), Thar two-thirds in India (not on screen), Kalahari half dry (not on screen), camel hump fat (well established, not on screen as a number).
+
+## Final build (2026-11-29)
+- Full video: 1920x1080, 30 fps, 618.97 s, mixed audio at about -15.7 LUFS (peak -3.1 dBFS). No black gaps or frozen frames found by the checks run.
+- Speaker names (Rihan and Zoya) are estimated from voice pitch, not confirmed. Check the badges on the video.
+- Caption word timing is an estimate inside each transcript segment.
+- Hook map is a flat map of Africa, not the intended spinning globe. Not fixed.
+- The hook's NASA clip had a burnt-in name credit, hidden with a dark band. Other clips were not checked for burnt-in text.
+- Desert clips for Namib, Atacama, Thar, Gobi, Kalahari, Siwa, Simpson and Rub al Khali were not found in NASA search. Motion graphics are used instead.
+- Facts still unchecked: UN dry-land figure, Thar two-thirds in India, Kalahari half dry, camel hump fat as a number.
+- End card uses the [CHANNEL NAME] placeholder; replace before publishing.
